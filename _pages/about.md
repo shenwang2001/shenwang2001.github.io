@@ -24,7 +24,7 @@ I am on the 2026–2027 academic job market and am seeking faculty positions in 
 
 # Research Vision
 
-Language models learn from tens of trillions of tokens, while training data for spatial intelligence is measured in millions to billions of samples. For physical AI, the bottleneck is acquiring observations that capture both the structure of the physical world and how it changes over time. My vision is to make wireless a source of spatial intelligence at scale. Radio waves interact with surfaces and moving objects, so the signals exchanged by everyday devices carry information about geometry and motion. At one measurement per device per second, 13 million connected devices could collectively yield roughly 400 trillion wireless observations per year. My research asks how physical AI can learn from this continuous stream to understand spatial structure, reason about change, and decide how to act.
+Language models scale on tens of trillions of online tokens, while spatial intelligence still trains on millions to billions of samples. Unlike online text, continuous observations of a changing physical world are hard to collect at scale with cameras alone. Everyday wireless networks quietly bridge this gap. As people and objects move, they reshape radio waves, leaving physical traces in the signals devices already exchange. Just 13 million of the world's billions of connected devices, sampled once per second, would produce roughly 400 trillion observations a year. This motivates my research on **wireless spatial intelligence**. I study how AI can read these ambient radio signals to understand the physical world, reason about how it changes, and guide how systems act within it.
 
 # Education
 
