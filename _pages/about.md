@@ -26,7 +26,7 @@ I am on the 2026–2027 academic job market and am seeking faculty positions in 
 
 <div class="research-vision">
 <p>My research focuses on wireless spatial intelligence and physical world modeling, scaling ubiquitous wireless signals into a general spatial foundation for understanding, reasoning, and action.</p>
-<p><strong class="vision-title">(1) Scaling a Wireless World Foundation.</strong> Language models scaled to <strong class="vision-scale">trillions</strong> of internet tokens, while physical world models remain orders of magnitude behind at <strong class="vision-scale">thousands</strong> or <strong class="vision-scale">millions</strong> of curated 3D scenes. Visual and LiDAR pipelines are costly, limited to line of sight, and constrained by privacy. Wireless signals close this gap. Billions of everyday devices continuously probe the 3D environment, generating <strong class="vision-scale">trillions</strong> of lightweight, privacy-preserving observations that unlock both data scaling and training scaling. My past work established this foundation by turning ambient wireless environments into generalizable spatial representations for physical AI.</p>
+<p><strong class="vision-title">(1) Scaling a Wireless World Foundation.</strong> Language models scaled to trillions of internet tokens, while physical world models remain orders of magnitude behind at thousands or millions of curated 3D scenes. Visual and LiDAR pipelines are costly, limited to line of sight, and constrained by privacy. Wireless signals close this gap. Billions of everyday devices continuously probe the 3D environment, generating trillions of lightweight, privacy-preserving observations that unlock both data scaling and training scaling. My past work established this foundation by turning ambient wireless environments into generalizable spatial representations for physical AI.</p>
 <p><strong class="vision-title">(2) Toward Wireless Spatial Intelligence.</strong> With this foundation in place, wireless AI can move beyond narrow sensing and signal prediction to evolve as a native modality alongside language and vision. Building on these representations, my ongoing and future work aims to understand 3D physical space at scale, reason over the coupled dynamics between physical environments and wireless propagation, and drive closed-loop decision-making and action across mobile systems, edge-cloud computing, and autonomous agents.</p>
 </div>
 
@@ -83,7 +83,7 @@ I am on the 2026–2027 academic job market and am seeking faculty positions in 
 <p><span style="display: inline-block; background-color: #6A4C93; color: white; padding: 1.5px 6px; border-radius: 3px; font-weight: bold; line-height: 100%;">SenSys'27</span> GenRF: Reconstruct Any Radio Field in a Feed-Forward Process</p>
 <p><strong><u>Shen Wang</u></strong>, Guosheng Wang, Junyang Liu, Lei Yang</p>
 <p>In Proc. of <em>ACM SenSys</em>, 2027. <span style="color: #d32f2f;">(CORE A*, CCF-B Conference)</span></p>
-<p><a href="https://genrf-project.github.io/" target="_blank" rel="noopener noreferrer">Project page</a></p>
+<p><a href="https://genrf-project.github.io/" target="_blank" rel="noopener noreferrer">[Project page]</a></p>
 
 </li>
 
