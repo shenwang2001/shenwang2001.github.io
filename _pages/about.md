@@ -80,7 +80,7 @@ I am on the 2026–2027 academic job market and am seeking faculty positions in 
 <ol>
 
 <li>
-<p><span style="display: inline-block; background-color: #6A4C93; color: white; padding: 1.5px 6px; border-radius: 3px; font-weight: bold; line-height: 100%;">SenSys'27</span> GenRF: Reconstruct Any Radio Field in a Feed-Forward Process <a class="project-page-link" href="https://genrf-project.github.io/" target="_blank" rel="noopener noreferrer" aria-label="GenRF project page">[Project page <span aria-hidden="true">↗</span>]</a></p>
+<p><span style="display: inline-block; background-color: #6A4C93; color: white; padding: 1.5px 6px; border-radius: 3px; font-weight: bold; line-height: 100%;">SenSys'27</span> GenRF: Reconstruct Any Radio Field in a Feed-Forward Process <a class="project-page-link" href="https://genrf-project.github.io/" target="_blank" rel="noopener noreferrer" aria-label="GenRF project page">[Project page]</a></p>
 <p><strong><u>Shen Wang</u></strong>, Guosheng Wang, Junyang Liu, Lei Yang</p>
 <p>In Proc. of <em>ACM SenSys</em>, 2027. <span style="color: #d32f2f;">(CORE A*, CCF-B Conference)</span></p>
 
@@ -94,7 +94,7 @@ I am on the 2026–2027 academic job market and am seeking faculty positions in 
 
 
 <li>
-<p><span style="display: inline-block; background-color: #79292f; color: white; padding: 1.5px 6px; border-radius: 3px; font-weight: bold; line-height: 100%;">MobiCom'26</span> City-Scale Radiance-Field Reconstruction via Mixture of Radio Experts <a class="project-page-link" href="https://shenwang2001.github.io/MoRE/" target="_blank" rel="noopener noreferrer" aria-label="MoRE project page">[Project page <span aria-hidden="true">↗</span>]</a></p>
+<p><span style="display: inline-block; background-color: #79292f; color: white; padding: 1.5px 6px; border-radius: 3px; font-weight: bold; line-height: 100%;">MobiCom'26</span> City-Scale Radiance-Field Reconstruction via Mixture of Radio Experts <a class="project-page-link" href="https://shenwang2001.github.io/MoRE/" target="_blank" rel="noopener noreferrer" aria-label="MoRE project page">[Project page]</a></p>
 <p><strong><u>Shen Wang</u></strong>, Guosheng Wang, Donghui Dai, Lei Yang</p>
 <p>In Proc. of <em>ACM MobiCom</em>, 2026. <span style="color: #d32f2f;">(CCF-A Conference)</span></p>
 </li>
