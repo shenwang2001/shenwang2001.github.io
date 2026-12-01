@@ -108,6 +108,14 @@ h1:before, .anchor:before {
     font-size: .8em;
 }
 
+.page__content a.project-page-link {
+    margin-inline-start: 2px; // In addition to the space after the paper title.
+    color: #224b8d;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
 #research-vision,
 .research-vision {
     font-family: Optima, Candara, "Segoe UI", sans-serif;
