@@ -25,9 +25,9 @@ svg{display:block;overflow:visible}
 #theatre{background:#060c1b}
 #confetti{z-index:8}
 body:has(dialog[open]){overflow:hidden}
-.topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,3.15vh,36px) clamp(18px,3vw,68px);font-size:clamp(13px,1.55vh,18px);color:#d0d9ee;font-weight:400}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;pointer-events:none;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2.8vh,36px) clamp(18px,3vw,68px);font-size:clamp(14px,1.72vh,20px);color:#d0d9ee;font-weight:400}
 .tools,.mode,.tool,.stats,.primary,.hotkey,.caption,.label,.hrow,.rowtools,.hero-actions,.mini{display:flex;align-items:center;justify-content:center}
-.tools{text-shadow:0 1px 3px #000;gap:clamp(14px,1.9vw,38px)}.tool{filter:drop-shadow(0 1px 2px #000b)}
+.tools{text-shadow:0 1px 3px #000;gap:clamp(14px,1.55vw,35px)}.tool{filter:drop-shadow(0 1px 2px #000b)}
 .tool{gap:.38em;min-height:36px;transition:color .2s}
 .tool:hover,.mode:hover,.mini:hover{color:#fff}
 .tool .icon{width:1.4em;height:1.4em}
@@ -39,7 +39,7 @@ body:has(dialog[open]){overflow:hidden}
 .screen{position:relative;display:flex;flex-direction:column;align-items:center;height:100vh;height:100svh;min-height:510px;isolation:isolate;overflow:hidden;user-select:none;padding:0 0 max(2.9vh,env(safe-area-inset-bottom))}
 .mast{text-align:center;flex:none;padding-top:max(6.05vh,calc(3.15vh + 39px));pointer-events:none}
 h1,h2,h3,p{margin:0}
-h1{line-height:1.18;white-space:nowrap;font-family:var(--display);font-size:clamp(36px,min(7.78vh,5.7vw),148px);font-weight:600;letter-spacing:.014em;word-spacing:.018em}
+h1,#standbyTitle{line-height:1.18;white-space:nowrap;font-family:var(--display);font-size:clamp(36px,min(7.78vh,5.7vw),148px);font-weight:600;letter-spacing:.014em;word-spacing:.018em}
 .foil,h1,.figure{background:var(--foil);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 2px 11px #76adff25)}
 .brand{font-size:1.042em;font-weight:600;letter-spacing:-.045em;font-family:var(--roman)}
 .caption{font-family:var(--display);color:#cadfff;text-shadow:none;letter-spacing:.47em;text-indent:.47em;font-weight:400;font-size:clamp(16px,2.46vh,40px);gap:.8em;margin-top:1.45vh}
@@ -82,12 +82,12 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 /* 聚光灯与拆礼物。只让背景退场，不给移动中的牌套用全屏淡入。 */
 #stage[inert]{opacity:0}
 #stage.depart[inert]{animation:fade .49s ease-in reverse}
-#stage[inert] :is(.mast,.topbar,#footer){opacity:0;transition:opacity .24s}
+#stage[inert] :is(.mast,#footer){opacity:0;transition:opacity .24s}
 .card.picked{transition:none;scale:1;filter:drop-shadow(0 0 9px #92c6ff91) brightness(1.2)}
 #focus{position:fixed;z-index:5;inset:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
 #focus:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 55% 79% at 50% 46%,#36669a61,#0a163184 62%,#04091abe),conic-gradient(from 150deg at 50% -25%,transparent,#b3d6ff08 8deg,#e9f3ff16 25deg,#b5d0ff09 38deg,#90c1ff11 49deg,transparent 60deg)}
 #focus.arrival:before{animation:fade .52s ease-out}
-.arrival :is(#headline,#heroAudio){animation:fade .32s .33s both}
+.arrival #headline{animation:fade .32s .33s both}
 .arrival .hero-actions{opacity:0;transition:none}
 #reveal{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.3vh;padding:4vh 1.5vw;--w:min(39.5vh,79vw);overflow:clip}
 #reveal.duo{--w:min(38vh,44vw)}
@@ -149,7 +149,39 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 .shown img{animation:fade .45s both}
 .hero-actions{flex-direction:column;min-height:10vh;transition:opacity .22s}
 .hero-actions .primary{margin:0}
-#focus .tool{position:fixed;right:3vw;top:2vh;color:var(--accent);z-index:6}
+/* 让舞台换景，保留固定的操作区。 */
+.topbar button{pointer-events:auto}
+.route{font-size:max(15px,1em);display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:0 1.1em;min-height:2.65em;color:#e2edff;letter-spacing:.035em;font-weight:500;background:#122039bd;border:1px solid #91afe240;border-radius:999px;box-shadow:inset 0 1px 0 #f2f8ff0d}
+.route:hover{background:#213b60e6;border-color:#a7c7ff80;color:#fff}
+.route .icon{width:1.17em;height:1.17em}
+#backBtn .icon{width:1.4em;height:1.4em}
+#backBtn{background:#192b49b0;border-color:#accbff5e}
+#leaveBtn{margin-left:.35em}
+#mode:disabled svg{display:none}
+#mode:disabled{cursor:default}
+#pauseMark{text-align:center;letter-spacing:.09em}
+.pauseCards{position:relative;margin:0 auto 3vh;width:21.6vh;height:30.63vh;filter:drop-shadow(0 0 4.1vh #80acff3d)}
+.pauseCards i{position:absolute;inset:0;background:linear-gradient(142deg,#263f68,#0c182e 60%);box-shadow:inset 0 0 0 1px #a1c4ff85,0 1.4vh 2.5vh #020a1b8c;border-radius:9% / 6.4%;overflow:hidden}
+.pauseCards i:first-child{transform:translate(-53%,8%) rotate(-14deg) scale(.87)}
+.pauseCards i:nth-child(2){transform:translate(53%,8%) rotate(14deg) scale(.87)}
+.pauseCards i:last-child{background:radial-gradient(ellipse at 50% 35%,#264979,#0a172f 84%)}
+#pauseMark h2{font-size:clamp(24px,3.8vh,64px);font-weight:500;letter-spacing:.16em;padding-left:.16em}
+#pauseMark p,#standby p{font-size:clamp(14px,1.9vh,28px);letter-spacing:.07em;color:#bccfeb;line-height:1.6;margin-top:1.1vh}
+#standby{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 43%,#4877b72b,transparent 54%)}
+#standbyTitle{font-size:clamp(34px,min(6.7vh,6.6vw),112px)}
+#standby .crescent{width:26vh;height:18.5vh;margin-bottom:3.8vh}
+#standby .caption{margin-top:2.5vh;letter-spacing:.28em;text-indent:.28em}
+#standby .primary{margin-top:7.3vh}
+#standby p{margin-top:2.8vh;font-size:clamp(14px,1.65vh,26px)}
+#homeLink{display:inline-flex;align-items:center;gap:.5em;color:#d5e3f9;font-size:clamp(15px,1.9vh,30px);text-decoration:none;letter-spacing:.09em;padding:.65em 1em;margin-top:1.6vh}
+#homeLink:hover{text-decoration:underline;text-underline-offset:.32em}
+#stayWarning{color:#ffd3be!important}
+#retryFull{position:fixed;top:3vh;right:3vw}
+#confirmBox .dfoot{gap:12px}
+#confirmBox .mini{min-height:42px}
+#confirmBox .mini.filled{min-width:8.5em}
+#confirmBox .dbody{color:#cad9f2;line-height:1.8}
+#confirmBox .dhead{padding-bottom:0}
 @keyframes shine{0%{opacity:.55;transform:scale(.77)}52%{opacity:1;transform:scale(1.14)}100%{transform:scale(1)}}
 @keyframes rattle{15%,55%{transform:translateY(-2%) rotate(-4deg)}35%,75%{transform:rotate(4deg)}90%{transform:translateY(2%) scaleY(.95)}}
 @keyframes lift{0%{transform:none}65%{transform:translate(12%,-24%) rotate(15deg)}100%{transform:translate(9%,-14%) rotate(9deg)}}
@@ -224,6 +256,7 @@ details{padding:4px 0}
 .frame,.cardArt{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);border-radius:inherit;pointer-events:none;overflow:hidden}
 @media(max-width:1020px){
  .tool span{display:none}.tool{width:32px}.tool .icon{width:20px;height:20px}.tools{gap:9px}
+ #full[title="退出全屏"]{width:auto}#full[title="退出全屏"] span{display:inline}
  .topbar{padding:15px 20px}.mast{padding-top:max(62px,7vh)}
  h1{font-size:clamp(32px,min(7.5vh,7.6vw),88px)}
 }
@@ -276,6 +309,8 @@ details{padding:4px 0}
   <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M15 8Q19 12 15 16 M18 5Q25 12 18 19"/></symbol>
   <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 9L22 15M22 9L16 15"/></symbol>
   <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="leave" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M10 12h11m-4.5-4.5L21 12l-4.5 4.5"/></symbol>
   <symbol id="exit" viewBox="0 0 24 24"><path d="M4 9H9V4 M15 4V9H20 M20 15H15V20 M9 20V15H4"/></symbol>
   <symbol id="history" viewBox="0 0 24 24"><path d="M3 5V10H8 M3.1 10A9 9 0 1 1 4.4 17 M12 7V12L15.5 14"/></symbol>
   <symbol id="gear" viewBox="0 0 24 24"><path d="M9 4L10 2H14L15 4L17 5.2L19.3 5L21.5 8.5L20 10.6V13.4L21.5 15.5L19.3 19L17 18.8L15 20L14 22H10L9 20L7 18.8L4.7 19L2.5 15.5L4 13.4V10.6L2.5 8.5L4.7 5L7 5.2Z"/><circle cx="12" cy="12" r="3.6"/></symbol>
@@ -375,16 +410,18 @@ details{padding:4px 0}
  </defs>
 </svg>
 <canvas id="theatre" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas>
-<div id="stage">
- <header class="topbar">
+<header class="topbar" id="controls">
+  <button id="backBtn" class="route" title="返回大厅（Esc）" hidden><svg class="icon" aria-hidden="true"><use href="#return"/></svg>返回大厅</button>
   <button id="mode" class="mode" title="切换抽奖模式"><span>预览模式</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
   <div class="tools">
    <button id="audio" class="tool" aria-label="关闭音效"><svg class="icon"><use href="#sound"/></svg><span>音效</span></button>
    <button id="full" class="tool" aria-label="全屏" title="全屏"><svg class="icon"><use href="#fullscreen"/></svg><span>全屏</span></button>
    <button id="historyBtn" class="tool" aria-label="抽奖记录" title="抽奖记录"><svg class="icon"><use href="#history"/></svg><span>记录</span></button>
    <button id="settingsBtn" class="tool" aria-label="抽奖设置" title="抽奖设置"><svg class="icon"><use href="#gear"/></svg><span>设置</span></button>
+   <button id="leaveBtn" class="route" disabled><svg class="icon" aria-hidden="true"><use href="#leave"/></svg>退出抽奖</button>
   </div>
- </header>
+</header>
+<div id="stage">
  <main class="screen">
   <div class="mast">
    <h1><span class="brand">TagSys</span> 组 2026 年会</h1>
@@ -392,6 +429,11 @@ details{padding:4px 0}
   </div>
   <section id="floor" aria-label="抽奖牌">
    <div id="cards"></div>
+   <div id="pauseMark" hidden>
+    <div class="pauseCards" aria-hidden="true"></div>
+    <h2>本轮已暂停</h2>
+    <p id="pauseNote"></p>
+   </div>
    <div id="empty" hidden><svg class="icon"><use href="#gift"/></svg>全员有礼<p id="finishNote"></p></div>
   </section>
   <footer id="footer">
@@ -401,8 +443,17 @@ details{padding:4px 0}
   </footer>
  </main>
 </div>
-<section id="focus" role="dialog" aria-modal="true" aria-labelledby="headline" hidden>
- <button class="tool" id="heroAudio" aria-label="关闭音效"><svg class="icon"><use href="#sound"/></svg></button>
+<section id="standby" aria-labelledby="standbyTitle" hidden>
+ <div id="standbyMoon" aria-hidden="true"></div>
+ <h2 id="standbyTitle" class="foil"><span class="brand">TagSys</span> 组 2026 年会</h2>
+ <div class="caption"><svg class="needle" aria-hidden="true"><use href="#needle"/></svg>抽奖待机中<svg class="needle mirror" aria-hidden="true"><use href="#needle"/></svg></div>
+ <button class="primary" id="resumeBtn">继续抽奖</button>
+ <p id="stayWarning" role="alert" hidden></p>
+ <p id="localClose" hidden>可直接关闭此页面，下次用同一浏览器打开即可继续</p>
+ <a id="homeLink" href="/" hidden><svg class="icon" aria-hidden="true"><use href="#return"/></svg>返回主页</a>
+ <button class="route" id="retryFull" hidden>退出全屏</button>
+</section>
+<section id="focus" aria-labelledby="headline" hidden>
  <div id="reveal">
   <h2 id="headline"><svg class="needle"><use href="#needle"/></svg><span></span><svg class="needle mirror"><use href="#needle"/></svg></h2>
   <div id="awards" aria-live="polite"></div>
@@ -431,7 +482,11 @@ const el = (tag,cl,txt) => {
  if(txt!==undefined) node.textContent=txt;
  return node;
 };
-const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
+const waits=new Map();
+const delay=ms=>new Promise(resolve=>{
+ const id=setTimeout(()=>{waits.delete(id);resolve()},ms);
+ waits.set(id,resolve);
+});
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = ms => delay(reduce.matches||document.hidden ? 0 : ms);
 const svgIcon = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
@@ -459,7 +514,7 @@ function confirmAction(title,message,verb='确认'){
    const respond=ok=>{box.close();resolve(ok)};
    $('no').onclick=()=>respond(false);
    $('yes').onclick=()=>respond(true);
-   box.oncancel=e=>{e.preventDefault();respond(false)};
+   box.oncancel=e=>{e.preventDefault();if(!escapedFull())respond(false)};
  });
 }
 const fit = canvas=>{
@@ -603,9 +658,9 @@ function celebrate(){
 }
 
 let sound=true,ac;
-const voices=new Set();
+const voices=new Map();
 function silence(){
- for(const voice of voices)voice.disconnect();
+ for(const [gain,osc] of voices){gain.disconnect();osc.stop()}
  voices.clear();
 }
 function heartbeat(level=1,lag=0){
@@ -623,19 +678,18 @@ function tone(freq,time,level=.05,lag=0,fall=1){
  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+lag;
  o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*fall,t+time);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+time);
- voices.add(g);o.onended=()=>{voices.delete(g);g.disconnect()};
+ voices.set(g,o);o.onended=()=>{voices.delete(g);g.disconnect()};
  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+time+.03);
 }
 function chord(){
  [261.63,392,523.25,659.26,783.99,1046.5].forEach((f,i)=>tone(f,1.95,.085-i*.008,i*.076));
 }
 function showSound(){
- for(const button of [$('audio'),$('heroAudio')]){
-   one('use',button).setAttribute('href',sound?'#sound':'#mute');
-   button.title=sound?'关闭音效':'开启音效';button.setAttribute('aria-label',button.title);
- }
+ const button=$('audio');
+ one('use',button).setAttribute('href',sound?'#sound':'#mute');
+ button.title=sound?'关闭音效':'开启音效';button.setAttribute('aria-label',button.title);
 }
-$('audio').onclick=$('heroAudio').onclick=()=>{
+$('audio').onclick=()=>{
  sound=!sound;showSound();
  if(sound){activateSound();tone(659,.48)}
  else silence();
@@ -643,8 +697,18 @@ $('audio').onclick=$('heroAudio').onclick=()=>{
 };
 const docEl=document.documentElement;
 if(!docEl.requestFullscreen && !docEl.webkitRequestFullscreen)$('full').hidden=true;
+const inFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+let wasFull=inFull(),leftFullAt=-1000;
+async function leaveFull(){
+ if(inFull())try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch{toast('请按 Esc 退出全屏。')}
+ showFull();
+}
+$('retryFull').onclick=leaveFull;
 function showFull(){
- const full=!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const full=inFull();
+ if(wasFull&&!full)leftFullAt=performance.now();
+ wasFull=full;
+ $('retryFull').hidden=!full;
  $('full').title=full?'退出全屏':'全屏';
  $('full').setAttribute('aria-label',$('full').title);
  one('use',$('full')).setAttribute('href',full?'#exit':'#fullscreen');
@@ -652,7 +716,7 @@ function showFull(){
 }
 $('full').onclick=async()=>{
  try{
-   if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+   if(inFull())await leaveFull();
    else await (docEl.requestFullscreen||docEl.webkitRequestFullscreen).call(docEl);
  }catch{toast('当前浏览器无法全屏，可继续正常抽奖。')}
 };
@@ -740,6 +804,7 @@ function validate(s){
  return '';
 }
 let db,state,mode='demo',channel,phase='loading',ticket=0;
+let navigating=false,pendingWrite=null;
 const dbError='本机存储不可用，请在普通浏览窗口中允许网站保存数据后刷新。';
 function connect(){
  return new Promise((resolve,reject)=>{
@@ -767,23 +832,31 @@ function access(key,next){
      if(error){fail=error;return}
      result={...next,v:next.v+1};
      store.put(result,key);
+     if(key===mode&&phase!=='loading')store.put(key,'resumeMode');
    };
    tx.oncomplete=()=>fail?reject(new Error(fail)):resolve(result);
    tx.onabort=()=>reject(new Error(tx.error?.name==='QuotaExceededError'?'本机空间不足，请缩减照片或释放空间后重试。':'保存失败，请检查浏览器的本机存储空间。'));
  });
 }
 async function persist(next,key=mode){
- const saved=await access(key,next);
+ const operation=access(key,next);
+ if(key===mode)pendingWrite=operation;
+ let saved;
+ try{saved=await operation}
+ finally{if(operation===pendingWrite)pendingWrite=null}
  if(key===mode)state=saved;
  channel?.postMessage({mode:key,v:saved.v});
  return saved;
 }
 async function sync(){
- if(!db||!state||$('panel').open||['locking','opening','saving','loading','continuing'].includes(phase))return;
- const current=mode,latest=await access(current);
- if(mode!==current||latest.v<=state.v||$('panel').open)return;
+ if(!db||!state||navigating||pendingWrite||$('panel').open||$('confirmBox').open||phase==='loading')return;
+ const current=mode,t=ticket,latest=await access(current);
+ if(navigating||pendingWrite||ticket!==t||mode!==current||latest.v<=state.v||$('panel').open||$('confirmBox').open)return;
  if(validate(latest))return toast('另一窗口的记录有误，请检查本机存储。');
- state=latest;render();
+ state=latest;
+ // 另一窗口可以更新记录，不能替投屏端揭开已隐藏的画面。
+ if(phase==='standby')return;
+ render(false,phase==='paused'&&state.round?'hall':state.view);
 }
 async function recover(e){
  if(e.message==='stale'){
@@ -819,15 +892,26 @@ function layout(){
  style.setProperty('--cw',cw+'px');style.setProperty('--gap',gap+'px');
  style.setProperty('--span',(cw*bestCols+(bestCols-1)*gap+1)+'px');
 }
+function showControls(){
+ const lobby=phase==='idle',paused=phase==='paused';
+ $('controls').hidden=phase==='standby';
+ $('backBtn').hidden=lobby||paused||phase==='offline';
+ $('mode').hidden=!lobby&&!paused;
+ $('mode').disabled=!lobby;
+ $('mode').title=paused?'本轮结束后可切换模式':'切换抽奖模式';
+ $('historyBtn').hidden=$('settingsBtn').hidden=!lobby;
+ $('historyBtn').disabled=$('settingsBtn').disabled=!lobby;
+ $('leaveBtn').disabled=false;
+}
 function setStatus(){
+ showControls();
  const count=remainingPeople(state).length,stock=remainingGifts(state).length;
  const ready=phase==='idle',choosing=phase==='choose',enough=stock>=count;
  $('stats').innerHTML=svgIcon('gift')+'<strong>'+(choosing?'请选择一张牌':phase==='mix'?'正在洗牌':count?'神秘礼物':'抽奖完成')+'</strong><i></i><span>待抽 <b>'+count+'</b> 人</span><i></i><span>剩余 <b>'+stock+'</b> 份</span>';
  $('draw').textContent=!count?'查看记录':!enough?'补充礼物':ready?'开始抽奖':choosing?'随机翻牌':'正在洗牌';
  $('draw').disabled=!ready&&!choosing;
  $('hint').innerHTML=!count?'每人一份，所有人都已抽取礼物':!enough?'还差 '+(count-stock)+' 份礼物，补齐后即可开始':choosing?'点选一张牌，或按 '+sleepKey+' 随机翻牌':ready?'按 '+sleepKey+' 一键随机翻牌':'静候幸运时刻';
- for(const btn of [$('mode'),$('settingsBtn')])btn.disabled=!ready;
- $('historyBtn').disabled=!ready&&!choosing;
+
 }
 function cardArt(index){
  // 月相从上弦逐步过渡到满月、下弦。仅用于显示，抽奖身份在洗牌后独立决定。
@@ -844,16 +928,54 @@ function cardArt(index){
    '<circle cx="-18.7" cy="8.7" r="1.28" fill="#fff"/></g>'+
    '<use href="#ranges" width="100" height="142" transform="'+reflect+'"/></svg>';
 }
-function render(arrive=false){
- const t=++ticket;
+// 中断当前演出，所有异步步骤都用同一个轮次标记检查能否继续。
+function stopPlayback(){
+ ++ticket;autoPick=false;
+ for(const [id,finish] of waits){clearTimeout(id);finish()}
+ waits.clear();
+ clearTimeout(resizeTimer);clearTimeout(toastTimer);
+ $('toast').hidden=$('dropHint').hidden=true;
+ if(phase!=='loading')cancelAnimationFrame(raf);
  clearShower();silence();
- $('awards').replaceChildren();$('stage').classList.remove('depart');
- phase='idle';
- $('focus').hidden=true;$('stage').inert=false;
+ for(const node of [$('stage'),$('focus')])node.getAnimations({subtree:true}).forEach(a=>a.cancel());
+}
+function clearScene(){
+ $('focus').hidden=true;$('focus').classList.remove('arrival');
+ $('stage').classList.remove('depart');$('stage').inert=false;
+ $('answerBtn').hidden=$('answerBtn').disabled=$('openBtn').hidden=$('openBtn').disabled=true;
+ for(const id of ['cards','awards','stats','hint','heroHint','finishNote','body','notice'])$(id).replaceChildren();
+ $('cards').className=$('awards').className='';
+ $('pauseMark').hidden=$('empty').hidden=true;
+ setHeading('');draft=null;rawNames='';
+}
+function pausedLobby(){
+ phase='paused';showControls();
+ const step=state.round.guessing?'猜谜':state.round.shown?'礼物揭晓':'拆礼物';
+ $('pauseMark').hidden=false;
+ $('pauseNote').textContent='人选与礼物已锁定';
+ $('draw').textContent='继续本轮';$('draw').disabled=false;
+ $('hint').textContent='继续后回到「'+step+'」';
+}
+function standby(warning=''){
+ cancelAnimationFrame(raf);
+ phase='standby';showControls();
+ $('stage').hidden=true;$('stage').inert=true;
+ $('standby').hidden=false;
+ $('stayWarning').hidden=!warning;$('stayWarning').textContent=warning;
+ $('localClose').hidden=!!warning||!isLocal&&location.protocol!=='file:';
+ $('homeLink').hidden=!!warning||isLocal||location.protocol==='file:';
+ $('resumeBtn').disabled=false;
+ if(inFull())leaveFull();
+}
+function render(arrive=false,view=state.view){
+ stopPlayback();clearScene();
+ const t=ticket;
+ if(view==='away')return standby();
+ phase='idle';$('standby').hidden=true;$('stage').hidden=false;
  document.body.classList.toggle('live',mode==='live');
  one('span',$('mode')).textContent=modeName(mode);
  const cards=$('cards');
- cards.replaceChildren();cards.className='';
+ if(state.round&&view==='hall')return pausedLobby();
  if(state.round){$('draw').disabled=true;present(t);return}
  const pool=remainingPeople(state);
  $('empty').hidden=!!pool.length;
@@ -879,7 +1001,7 @@ function animation(target,frames,options){
  return target.animate(frames,options).finished.catch(()=>{});
 }
 async function start(fast=false){
- if(phase!=='idle'||$('panel').open||!state||state.round)return;
+ if(navigating||phase!=='idle'||$('panel').open||!state||state.round)return;
  if(!remainingPeople(state).length)return panel('history');
  if(remainingGifts(state).length<remainingPeople(state).length)return panel('gifts');
  $('toast').hidden=true;activateSound();
@@ -929,7 +1051,7 @@ async function start(fast=false){
  if(autoPick&&phase==='choose'&&t===ticket)lock(landing);
 }
 async function lock(index){
- if(phase!=='choose'||state.round||$('panel').open)return;
+ if(navigating||phase!=='choose'||state.round||$('panel').open||$('confirmBox').open)return;
  const available=remainingGifts(state);
  if(!order.length||available.length<order.length)return render();
  const t=++ticket;
@@ -952,7 +1074,7 @@ async function lock(index){
  try{
    await Promise.all([persist(next),...press]);
    if(t===ticket)await present(t,sources);
- }catch(e){await recover(e)}
+ }catch(e){if(t===ticket)await recover(e)}
 }
 const boxArt='<svg class="parcel" viewBox="0 0 240 240" aria-hidden="true"><use href="#boxBase"/><g class="lid"><use href="#boxLid"/></g><g class="magic"><ellipse cx="122" cy="103" rx="115" ry="44" fill="url(#fire)"/><use href="#star" transform="translate(120 92) scale(2.1)" color="#fff"/><use href="#star" transform="translate(67 98)" color="#fff"/><use href="#star" transform="translate(163 82) scale(1.2)" color="#fff"/><use href="#star" transform="translate(205 52) scale(.75)" color="#aeceff"/><use href="#star" transform="translate(32 57) scale(1.1)" color="#d0e6ff"/></g></svg>';
 function setHeading(text){
@@ -1053,7 +1175,7 @@ function showName(card,r){
  if(state.round.shown)displayGift(card,r);
 }
 async function answer(){
- if(phase!=='guess'||!state.round?.guessing)return;
+ if(navigating||phase!=='guess'||!state.round?.guessing)return;
  const t=++ticket,cards=all('.medal',$('awards'));
  phase='answering';$('answerBtn').disabled=true;activateSound();
  try{
@@ -1073,18 +1195,19 @@ async function answer(){
    await Promise.all(cards.map(card=>animation(one('.deck',card),[
      {transform:'rotateY(91deg)'},{transform:'rotateY(182deg) scale(1.02)',offset:.74},{transform:'rotateY(180deg)'}
    ],{duration:350,easing:'ease-out'})));
+   if(t!==ticket)return;
    if(reduce.matches)await briefFade();
    if(t!==ticket)return;
    $('awards').classList.remove('answering');
    finishReveal();
- }catch(e){await recover(e)}
+ }catch(e){if(t===ticket)await recover(e)}
 }
 function briefFade(){
  if(document.hidden)return Promise.resolve();
  return $('awards').animate([{opacity:0},{opacity:1}],{duration:130}).finished.catch(()=>{});
 }
 async function present(t,sources){
- phase='presenting';
+ phase='presenting';showControls();
  const records=state.records.slice(-state.round.count),duo=records.length===2;
  const fly=sources&&!reduce.matches&&!document.hidden;
  const rects=fly&&sources.map(card=>card.getBoundingClientRect());
@@ -1158,34 +1281,133 @@ async function unwrap(){
    celebrate();chord();
    if(reduce.matches)await briefFade();
    if(t===ticket)finishReveal();
- }catch(e){await recover(e)}
+ }catch(e){if(t===ticket)await recover(e)}
 }
 async function proceed(){
  if(phase!=='view')return;
+ const t=++ticket;
  phase='continuing';$('openBtn').disabled=true;
  try{
    await persist({...state,round:null});
+   if(t!==ticket)return;
    render();
    if(!remainingPeople(state).length)panel('history');
    else $('draw').focus({preventScroll:true});
- }catch(e){await recover(e)}
+ }catch(e){if(t===ticket)await recover(e)}
 }
+// 返回只收起本轮。退出另存待机状态，绝不清空游戏数据。
+function restoreChoice(){
+ phase='choose';
+ const pile=$('cards');pile.classList.remove('busy');
+ [...pile.children].forEach((card,i)=>{
+   card.classList.remove('beat');card.style.zIndex='';card.disabled=false;
+   card.setAttribute('aria-label','翻开第 '+(i+1)+' 张牌');
+ });
+ setStatus();
+}
+function storageWarning(message){
+ $('standby').hidden=true;$('stage').hidden=false;$('stage').inert=false;
+ phase='offline';showControls();
+ $('draw').textContent='重新加载';$('draw').disabled=false;
+ $('stats').textContent='暂时无法读取抽奖记录';
+ $('hint').textContent=message||dbError;
+}
+async function navigate(action){
+ if(navigating||$('panel').open||$('confirmBox').open||phase==='loading')return;
+ const before=phase,leaving=action==='away',resuming=action==='resume';
+ if(resuming&&before!=='standby'&&before!=='paused')return;
+ if(!resuming&&(before==='standby'||(!leaving&&$('backBtn').hidden)))return;
+ navigating=true;
+ // 暂停必须先切断旧回调，再等待可能正在写入的人选、答案或礼物。
+ const written=pendingWrite?pendingWrite.then(()=>true,()=>false):true;
+ stopPlayback();phase='navigating';
+ try{
+   if(before==='offline'){
+     if(await confirmAction('退出抽奖？','无法读取本机进度。可以先隐藏画面，已有记录不会被清除。','仅进入待机')){
+       clearScene();standby('本机存储不可用，请勿清除浏览器数据。');
+     }else storageWarning();
+     return;
+   }
+   if(!state){location.reload();return}
+   const confirmExit=leaving&&confirmAction('退出抽奖？','进度将保存在本机当前浏览器。\n退出后隐藏名单和结果，可随时继续。','保存进度并退出');
+   const saved=await written;
+   const cancelled=leaving&&!await confirmExit;
+   if(!saved||resuming)state=await access(mode);
+   if(cancelled){
+     if(!state.round&&(before==='mix'||before==='choose'))restoreChoice();
+     else render(false,before==='paused'?'hall':null);
+     if(!saved)toast('刚才的操作未能保存，已恢复本机的最新记录。');
+     return;
+   }
+   const view=leaving?'away':resuming||!state.round?null:'hall';
+   if(view!==(state.view||null)){
+     const next={...state};
+     if(view)next.view=view;
+     else delete next.view;
+     await persist(next);
+     storeMode();
+   }
+   render(false,view);
+   if(!saved){
+     if(leaving){$('stayWarning').textContent='刚才的操作未能保存，已恢复本机的最新记录。';$('stayWarning').hidden=false}
+     else toast('刚才的操作未能保存，已恢复本机的最新记录。');
+   }
+ }catch(error){
+   if(error.message==='stale'){
+     try{state=await access(mode)}catch{}
+   }
+   // 写入失败时仍允许隐藏画面，但不能把内存状态说成已保存。
+   if(leaving){
+     clearScene();standby('未能保存退出状态，请保留此页面。继续时将核对本机进度。');
+   }else if(before==='standby'){
+     $('stayWarning').textContent='暂时无法恢复，请保留此页面，检查本机存储后重试。';
+     $('stayWarning').hidden=false;phase='standby';
+   }else{
+     render(false,'hall');
+     toast(error.message==='stale'?'另一窗口已更新进度，请核对后继续。':'未能保存当前步骤，请保留此页面并检查本机存储。');
+   }
+ }finally{navigating=false}
+}
+// 鼠标点过工具栏后空格仍是抽奖快捷键。Tab 聚焦的控件保留原生键盘操作。
+$('controls').addEventListener('click',e=>{
+ if(e.detail)e.target.closest('button')?.blur();
+},true);
+$('backBtn').onclick=()=>navigate('hall');
+$('leaveBtn').onclick=()=>navigate('away');
+$('resumeBtn').onclick=e=>{if(e.detail<=1)navigate('resume')};
 function primary(fast){
- if($('panel').open||$('confirmBox').open)return;
- if(phase==='idle')start(fast);
+ if(navigating||$('panel').open||$('confirmBox').open)return;
+ if(phase==='offline')location.reload();
+ else if(phase==='paused')navigate('resume');
+ else if(phase==='idle')start(fast);
  else if(phase==='choose')lock(randomInt(order.length));
  else if(phase==='sealed')unwrap();
  else if(phase==='view')proceed();
 }
-$('draw').onclick=()=>primary(false);
+$('draw').onclick=e=>{if(e.detail<=1)primary(false)};
 // 猜谜没有计时器。只有明确激活揭晓按钮才展示答案，空格不跨过这一关。
 $('answerBtn').onclick=e=>{if(e.detail<=1)answer()};
 $('openBtn').onclick=e=>{if(e.detail<=1)primary(false)};
+function escapedFull(){
+ return inFull()||wasFull||performance.now()-leftFullAt<240;
+}
 window.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.repeat&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();return}
+ if(e.key==='Escape'){
+   e.preventDefault();
+   if(escapedFull()){if(inFull())leaveFull();return}
+   if($('confirmBox').open)$('no').click();
+   else if($('panel').open)closePanel();
+   else if(!$('backBtn').hidden)navigate('hall');
+   return;
+ }
  if(e.code!=='Space'||e.ctrlKey||e.metaKey||e.altKey||$('panel').open||$('confirmBox').open)return;
+ if(e.target.closest?.('.topbar,#standby'))return;
  e.preventDefault();
  if(!e.repeat)primary(true);
 });
+window.addEventListener('keyup',e=>{if(e.key==='Escape'&&!inFull())leftFullAt=-1000});
 // 设置只编辑草稿。切换模式、重置和缩减清单需要再次确认。
 let tab='',draft,rawNames='',dirty=false,working=false;
 const body=$('body');
@@ -1200,11 +1422,7 @@ function summary(s){
 }
 function panel(which){
  $('toast').hidden=true;
- if(phase!=='idle'&&phase!=='choose'||$('panel').open)return;
- if(phase==='choose'){
-   // 只允许在选牌期间查看已完成记录，不在此处重排已洗好的牌。
-   if(which!=='history')return toast('请先完成本轮翻牌，再修改设置。');
- }
+ if(phase!=='idle'||state.round||navigating||$('panel').open||$('confirmBox').open)return;
  draft=copy(state);rawNames=rosterText(draft);dirty=false;
  $('panel').showModal();paintTab(which);
 }
@@ -1215,8 +1433,8 @@ function paintTab(which){
  one('.tabbar').hidden=history;
  all('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
  $('cancel').hidden=history;
- $('reset').hidden=!draft.records.length||phase==='choose';
- $('save').textContent=history?'返回舞台':tab==='mode'?'切换模式':'保存设置';
+ $('reset').hidden=!draft.records.length;
+ $('save').textContent=history?'返回大厅':tab==='mode'?'切换模式':'保存设置';
  if(history)paintHistory();
  if(tab==='people')paintNames();
  if(tab==='gifts')paintGifts();
@@ -1467,7 +1685,7 @@ function closePanel(){
  if(working)return;
  $('panel').close();sync().catch(()=>toast(dbError));
 }
-$('panel').oncancel=e=>{e.preventDefault();closePanel()};
+$('panel').oncancel=e=>{e.preventDefault();if(!escapedFull())closePanel()};
 $('cancel').onclick=$('closePanel').onclick=closePanel;
 $('save').onclick=save;
 $('reset').onclick=async()=>{
@@ -1486,16 +1704,22 @@ $('historyBtn').onclick=()=>panel('history');
 let resizeTimer;
 function resize(){
  layout();clearTimeout(resizeTimer);
+ if(phase==='standby'){scenery();return}
  resizeTimer=setTimeout(scenery,100);
 }
 window.addEventListener('resize',resize);
 reduce.addEventListener?.('change',resize);
 if(window.ResizeObserver)new ResizeObserver(layout).observe($('floor'));
 async function boot(){
+ one('.pauseCards').innerHTML=('<i>'+frame('wave')+'</i>').repeat(3);
+ $('standbyMoon').innerHTML=crescent;
  scenery();
  try{
-   try{mode=localStorage.getItem(dbName+'-mode')==='live'?'live':'demo';sound=localStorage.getItem('ts-26-sound')!=='0'}catch{}
-   showSound();await connect();
+   await connect();
+   let selected;
+   try{selected=localStorage.getItem(dbName+'-mode');sound=localStorage.getItem('ts-26-sound')!=='0'}catch{}
+   mode=(selected||await access('resumeMode'))==='live'?'live':'demo';
+   showSound();
    state=await access(mode);
    const error=validate(state);if(error)throw new Error(error);
    if(window.BroadcastChannel){
@@ -1506,11 +1730,8 @@ async function boot(){
    document.addEventListener('visibilitychange',()=>{if(document.hidden){clearShower();silence()}else sync().catch(()=>toast(dbError))});
    render(true);
  }catch(e){
-   $('draw').textContent='重新加载';$('draw').disabled=false;
-   $('draw').onclick=()=>location.reload();
-   $('stats').textContent='暂时无法读取抽奖记录';
-   $('hint').textContent=e.message&&/[\u4e00-\u9fff]/.test(e.message)?e.message:dbError;
-   for(const id of ['settingsBtn','historyBtn','mode'])$(id).disabled=true;
+   stopPlayback();clearScene();state=null;
+   storageWarning(e.message&&/[\u4e00-\u9fff]/.test(e.message)?e.message:dbError);
  }
 }
 boot();
