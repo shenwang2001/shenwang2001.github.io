@@ -79,16 +79,47 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 #empty{font-family:var(--display);text-align:center;color:var(--pale);font-size:clamp(25px,min(4.2vw,6vh),90px);letter-spacing:.13em;text-shadow:0 0 40px #73a0e955}
 #empty .icon{width:1.9em;height:1.9em;margin:0 auto .6em;color:#bfd7fd}
 #empty p{font:400 .47em/1.8 sans-serif;margin-top:.8em;letter-spacing:.12em}
-/* 聚光灯与拆礼物 */
-#focus{position:fixed;z-index:5;inset:0;overflow:auto;isolation:isolate;animation:fade .36s ease-out both;backdrop-filter:blur(6px);background:radial-gradient(ellipse at 50% 40%,#26436de6,#09132bea 58%,#040917f5)}
-#focus:before{content:"";position:fixed;inset:0;pointer-events:none;mask-image:linear-gradient(#000 0%,#0007 65%,transparent 90%);z-index:-1;background:radial-gradient(ellipse 38% 9% at 50% 80%,#85b2ff19,transparent),conic-gradient(from 150deg at 50% -25%,transparent,#b3d6ff12 8deg,#e9f3ff24 25deg,#b5d0ff0c 38deg,#90c1ff1c 49deg,transparent 60deg)}
-#reveal{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.3vh;padding:4vh 1.5vw;--w:min(39.5vh,79vw)}
+/* 聚光灯与拆礼物。只让背景退场，不给移动中的牌套用全屏淡入。 */
+#stage[inert]{opacity:0}
+#stage.depart[inert]{animation:fade .49s ease-in reverse}
+#stage[inert] :is(.mast,.topbar,#footer){opacity:0;transition:opacity .24s}
+.card.picked{transition:none;scale:1;filter:drop-shadow(0 0 9px #92c6ff91) brightness(1.2)}
+#focus{position:fixed;z-index:5;inset:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
+#focus:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 55% 79% at 50% 46%,#36669a61,#0a163184 62%,#04091abe),conic-gradient(from 150deg at 50% -25%,transparent,#b3d6ff08 8deg,#e9f3ff16 25deg,#b5d0ff09 38deg,#90c1ff11 49deg,transparent 60deg)}
+#focus.arrival:before{animation:fade .52s ease-out}
+.arrival :is(#headline,#heroAudio){animation:fade .32s .33s both}
+.arrival .hero-actions{opacity:0;transition:none}
+#reveal{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.3vh;padding:4vh 1.5vw;--w:min(39.5vh,79vw);overflow:clip}
 #reveal.duo{--w:min(38vh,44vw)}
 #headline{font:700 clamp(21px,min(4.2vh,6.7vw),74px)/1.25 var(--display);display:flex;align-items:center;gap:.35em;font-weight:500;letter-spacing:.15em;color:#e0ebff;text-shadow:0 2px 18px #99c5ff42}
 #headline span{padding-left:.21em}
 #headline .needle{width:min(14vw,17vh)}
-#awards{display:flex;gap:min(5vw,6vh);perspective:1800px}
-.medal{position:relative;width:var(--w);height:calc(var(--w)*1.42);transform-style:preserve-3d;perspective:1600px;--cw:var(--w)}
+#awards{display:flex;gap:min(5vw,6vh);isolation:isolate}
+.medal{position:relative;width:var(--w);height:calc(var(--w)*1.418);--cw:var(--w)}
+.sleeve{position:absolute;inset:0;z-index:1;perspective:calc(var(--w)*4.85)}
+.medal .deck{transition:none;box-shadow:0 0 calc(var(--w)*.12) #82b8ff50,0 0 calc(var(--w)*.02) #cce6ff66}
+.medal .face:before{background:radial-gradient(circle,#18335f,#0b1830 77%)}
+.medal .deck:after{content:"";position:absolute;top:4%;bottom:4%;width:1.6%;left:49.2%;border-radius:40%;background:linear-gradient(#7194bd,#d2eaff 32%,white 57%,#769bd0);box-shadow:0 0 9px #d4efff;transform:rotateY(-90deg) translateZ(calc(var(--w)*.5));backface-visibility:hidden}
+.moon,.moon:before,.moon:after,.wake,.rim,.rim:before,.motes,.motes i{position:absolute;pointer-events:none}
+.moon{inset:0}
+.moon:before,.moon:after{content:"";inset:-39% -69%;background:radial-gradient(ellipse,#d0eeff81 3%,#669ef55e 32%,#588af225 51%,transparent 70%)}
+.moon:after{inset:-36%;background:radial-gradient(ellipse,#eaf8ff 0%,#9ccdff80 34%,transparent 71%);opacity:0}
+.arrival .moon{animation:gather 1.38s}
+.arrival .moon:after{animation:light 1.67s}
+.duo .moon:after{background:radial-gradient(ellipse,#d3edffbf 0%,#85c1ff6b 34%,transparent 69%)}
+.motes{inset:0}
+.motes i{top:50%;left:50%;background:#eafaff;width:1.25%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 5px 1px #8cc2ff;opacity:0}
+.motes i:nth-child(3n){width:4.8%;clip-path:polygon(50% 0,60% 38%,91% 50%,60% 62%,50% 100%,40% 62%,9% 50%,40% 38%)}
+.rim{inset:0;border-radius:inherit;overflow:hidden;padding:max(2px,calc(var(--w)*.009));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.rim:before{content:"";inset:-15% -40%;background:linear-gradient(130deg,transparent 28%,#87c6ff91 43%,#fff 50%,#afd6ffab 57%,transparent 72%);animation:sweep .81s .23s both}
+.wake{width:133%;left:-16.5%;top:50%;aspect-ratio:1;translate:0 -50%;border-radius:50%;border:1px solid #ccedffbd;box-shadow:0 0 calc(var(--w)*.06) #98d2ff99,inset 0 0 calc(var(--w)*.1) #b9e1ff99;opacity:0}
+.turning .wake{animation:ripple .58s .31s cubic-bezier(.16,.65,.27,1)}
+.turning .sleeve:after{content:"";position:absolute;pointer-events:none;inset:-5% 49.1%;background:linear-gradient(transparent,#adccff 12%,#fff 52%,#add5ff 83%,transparent);box-shadow:0 0 calc(var(--w)*.035) #ccecff;opacity:0;animation:edge .7s}
+@keyframes edge{0%,31%,51%,100%{opacity:0}36%,46%{opacity:.95}}
+@keyframes gather{0%{opacity:0;transform:scale(.65)}40%{opacity:.75;transform:scale(.96)}58%{opacity:1;transform:scale(1.04)}70%{opacity:.8;transform:scale(.99)}100%{opacity:1;transform:scale(1)}}
+@keyframes light{0%,19%{opacity:0;transform:scale(.45)}38%{opacity:.61;transform:scale(1.03)}47%{opacity:.27;transform:scale(.95)}55%{opacity:.89;transform:scale(1.06)}67%{opacity:.42;transform:scale(.79)}78%{opacity:.74;transform:scale(.93)}86%{opacity:.67;transform:scale(1.18)}100%{opacity:0;transform:scale(1.27)}}
+@keyframes sweep{0%{transform:translateX(-92%)}100%{transform:translateX(92%)}}
+@keyframes ripple{0%{opacity:0;transform:scale(.59)}16%{opacity:.79}100%{opacity:0;transform:scale(1.64)}}
 .award{position:absolute;inset:0;isolation:isolate;text-align:center;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:9% / 6.4%;background:linear-gradient(140deg,#9cb6e1,#536995 32%,#33496a 60%,#58709e);overflow:hidden;box-shadow:0 18px 50px #010b1b8a,0 0 60px #89bbff17}
 .award:before{background:radial-gradient(ellipse at 50% 58%,#2e4f7e,#182d52 50%,#0b1a33 88%);inset:1px}
 .award .person,.award .detail,.award .package{position:absolute;left:50%;width:84%;transform:translate(-50%,-50%)}
@@ -98,13 +129,13 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 .package:before{content:"";position:absolute;inset:-10%;border-radius:50%;background:repeating-conic-gradient(transparent 0 4deg,#9dcfff24 5deg,transparent 6deg 10deg),radial-gradient(#c6deff91 0%,#609eff29 48%,transparent 62%);mask-image:radial-gradient(black 10%,transparent 70%)}
 .parcel{width:100%;position:relative;filter:drop-shadow(0 8px 12px #02091975)}
 .lid{transform-origin:50% 42%}
-.opening .parcel{animation:rattle .66s ease-in-out}
-.opening .lid{animation:lift 1s .53s cubic-bezier(.17,.85,.3,1.08) both}
+.opening .parcel{animation:rattle .5s ease-in-out}
+.opening .lid{animation:lift .78s .4s cubic-bezier(.17,.85,.3,1.08) both}
 .shown .lid{transform:translate(9%,-14%) rotate(9deg)}
 .magic{opacity:0;transform-origin:center}
 .shown .magic,.opening .magic{opacity:1}
-.opening .magic{animation:twinkle .8s .62s both}
-.shown .package:before{opacity:1;animation:spin 38s infinite linear}
+.opening .magic{animation:twinkle .64s .5s both}
+.opening .package:before{animation:shine .79s .38s both}
 .package img{display:block;position:relative;object-fit:contain;border-radius:6%;max-width:94%;max-height:73%;box-shadow:0 8px 20px #0008}
 .detail{top:83%;font:400 calc(var(--w)*.061)/1.28 var(--display);color:#c3daff;overflow-wrap:anywhere}
 .detail small{display:block;font:500 calc(var(--w)*.048)/1.6 sans-serif;letter-spacing:.16em;margin-bottom:.16em;color:#c3daff;font-weight:400;font-size:calc(var(--w)*.052);line-height:1.45}
@@ -116,19 +147,32 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 .opening .detail{opacity:0}
 
 .shown img{animation:fade .45s both}
-.hero-actions{flex-direction:column;min-height:10vh}
+.hero-actions{flex-direction:column;min-height:10vh;transition:opacity .22s}
 .hero-actions .primary{margin:0}
 #focus .tool{position:fixed;right:3vw;top:2vh;color:var(--accent);z-index:6}
-@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{0%{opacity:.55;transform:scale(.77)}52%{opacity:1;transform:scale(1.14)}100%{transform:scale(1)}}
 @keyframes rattle{15%,55%{transform:translateY(-2%) rotate(-4deg)}35%,75%{transform:rotate(4deg)}90%{transform:translateY(2%) scaleY(.95)}}
 @keyframes lift{0%{transform:none}65%{transform:translate(12%,-24%) rotate(15deg)}100%{transform:translate(9%,-14%) rotate(9deg)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes twinkle{from{opacity:0;transform:translateY(8%) scale(.45)}78%{opacity:1;transform:scale(1.1)}}
 @keyframes rise{from{opacity:0;translate:0 10px}}
+/* 猜谜时只组装谜面，点揭晓后才创建名字与礼盒。 */
+@media (min-width:1024px) and (orientation:landscape){
+ #reveal,#reveal.duo{--w:43vh}
+}
+.enigma{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:6%;padding-bottom:3%;font-family:var(--display);color:#f7fbff}
+.crescent{width:42%;height:22%;filter:drop-shadow(0 0 calc(var(--w)*.04) #9dcaff66)}
+.verse{width:94%;font-size:calc(var(--w)*.114);font-weight:500;line-height:1.65;letter-spacing:.04em;text-indent:.04em;text-shadow:0 2px 12px #a1c6ff3d}
+.verse span{display:block;white-space:nowrap}
+.kind{display:flex;align-items:center;justify-content:center;gap:.62em;font-size:calc(var(--w)*.052);letter-spacing:.15em;text-indent:.15em;color:#bdd9ff}
+.kind:before,.kind:after{content:"";width:1.74em;height:1px;background:linear-gradient(90deg,transparent,#c4deff)}
+.kind:after{transform:rotate(180deg)}
+.answering .moon:after{animation:answerGlow .56s ease-in-out}
+@keyframes answerGlow{0%,100%{opacity:0}42%{opacity:.62}}
 /* 本机设置 */
 dialog{width:min(665px,95vw);max-height:92vh;max-height:92dvh;padding:0;border-radius:20px;border:1px solid #526787;box-shadow:0 28px 110px #000c;font-size:15px;line-height:1.6;overscroll-behavior:contain;background:linear-gradient(137deg,#15223a,#0c162a 62%);color:#eef4ff}
 dialog[open]{display:flex;flex-direction:column;animation:rise .22s ease-out}
-dialog::backdrop{backdrop-filter:blur(6px);background:#02081acf}
+dialog::backdrop{background:#02081acf}
 .dhead,.dfoot{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:18px 24px}
 .dhead{justify-content:space-between;padding-bottom:10px}
 .dhead h2{font:700 24px var(--display);letter-spacing:.06em;font-size:22px;font-weight:550;color:#f0f6ff}
@@ -214,6 +258,8 @@ details{padding:4px 0}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .moon{opacity:.57}
+ .card:not(:disabled):active{scale:1}
 }
 
 </style>
@@ -360,7 +406,7 @@ details{padding:4px 0}
  <div id="reveal">
   <h2 id="headline"><svg class="needle"><use href="#needle"/></svg><span></span><svg class="needle mirror"><use href="#needle"/></svg></h2>
   <div id="awards" aria-live="polite"></div>
-  <div class="hero-actions"><button id="openBtn" class="primary">拆开礼物</button><div class="hotkey" id="heroHint"></div></div>
+  <div class="hero-actions"><button id="answerBtn" class="primary" disabled hidden>揭晓答案</button><button id="openBtn" class="primary">拆开礼物</button><div class="hotkey" id="heroHint"></div></div>
  </div>
 </section>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -387,7 +433,7 @@ const el = (tag,cl,txt) => {
 };
 const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const wait = ms => delay(reduce.matches ? 0 : ms);
+const wait = ms => delay(reduce.matches||document.hidden ? 0 : ms);
 const svgIcon = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const frame = id => '<svg class="frame" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const sleepKey = '<kbd>空格</kbd>';
@@ -510,7 +556,7 @@ function scenery(){
    c.fillStyle=rand()<.5?'#cadbff09':'#00000018';c.fillRect(rand()*w,rand()*h,1,1);
  }
  cancelAnimationFrame(raf);
- let last=-100;
+ const begin=performance.now();let last=-100;
  function dust(time){
    if(time-last>75){
      const ctx=dustCtx;
@@ -521,19 +567,24 @@ function scenery(){
      }
      last=time;
    }
-   if(!reduce.matches)raf=requestAnimationFrame(dust);
+   if(!reduce.matches&&time-begin<5500&&!document.hidden&&!$('stage').inert)raf=requestAnimationFrame(dust);
  }
- dust(0);
+ dust(begin);
 }
 let shower;
+function clearShower(){
+ cancelAnimationFrame(shower);
+ const canvas=$('confetti');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+}
 // 纸屑使用独立的视觉随机数，所有抽奖都使用下方的安全随机数。
 function celebrate(){
- if(reduce.matches)return;
+ if(reduce.matches||document.hidden)return;
  const c=fit($('confetti')),w=innerWidth,h=innerHeight,start=performance.now();
  cancelAnimationFrame(shower);
- const pieces=Array.from({length:Math.min(160,w/7)},(_,i)=>{
+ const protectedAreas=all('.medal').map(c=>c.getBoundingClientRect());
+ const pieces=Array.from({length:Math.min(95,w/10)},(_,i)=>{
    const s=i%2?1:-1;
-   return {x:w*(.5+.27*s),y:h*.83,vx:(Math.random()-.59)*w*.58*s,vy:-(Math.random()*.63+1.04)*h,r:2+Math.random()*4,rot:Math.random()*Math.PI,t:Math.random()*.26,color:['#95bcff','#d3e5ff','#fafbff','#87acd8'][i%4]};
+   return {x:w*(.5+.31*s),y:h*.83,vx:(Math.random()-.59)*w*.58*s,vy:-(Math.random()*.63+1.04)*h,r:2+Math.random()*4,rot:Math.random()*Math.PI,t:Math.random()*.26,color:['#95bcff','#d3e5ff','#fafbff','#87acd8'][i%4]};
  });
  function tick(now){
    const elapsed=(now-start)/1000;c.clearRect(0,0,w,h);
@@ -541,7 +592,7 @@ function celebrate(){
      const t=elapsed-p.t;if(t<0)continue;
      const x=p.x+p.vx*(1-Math.exp(-2*t))*.5+Math.sin(6*t+p.rot)*14;
      const y=p.y+p.vy*t+h*.8*t*t;
-     if(y>h+10)continue;
+     if(y>h+10||protectedAreas.some(b=>x>b.left-4&&x<b.right+4&&y>b.top-4&&y<b.bottom+4))continue;
      c.save();c.translate(x,y);c.rotate(p.rot+4*t);c.scale(Math.sin(p.rot+9*t),1);
      c.globalAlpha=Math.min(.9,Math.max(0,(2.15-t)*1.4));
      c.fillStyle=p.color;c.fillRect(-p.r*.4,-p.r,p.r*.8,p.r*2);c.restore();
@@ -552,6 +603,14 @@ function celebrate(){
 }
 
 let sound=true,ac;
+const voices=new Set();
+function silence(){
+ for(const voice of voices)voice.disconnect();
+ voices.clear();
+}
+function heartbeat(level=1,lag=0){
+ tone(104,.19,.11*level,lag,.48);tone(88,.15,.065*level,lag+.081,.48);
+}
 function activateSound(){
  if(!sound)return;
  try{
@@ -560,10 +619,11 @@ function activateSound(){
  }catch{sound=false;showSound()}
 }
 function tone(freq,time,level=.05,lag=0,fall=1){
- if(!sound||!ac)return;
+ if(!sound||!ac||document.hidden)return;
  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+lag;
  o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*fall,t+time);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+time);
+ voices.add(g);o.onended=()=>{voices.delete(g);g.disconnect()};
  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+time+.03);
 }
 function chord(){
@@ -578,7 +638,7 @@ function showSound(){
 $('audio').onclick=$('heroAudio').onclick=()=>{
  sound=!sound;showSound();
  if(sound){activateSound();tone(659,.48)}
- else if(ac)ac.suspend().catch(()=>{});
+ else silence();
  try{localStorage.setItem('ts-26-sound',sound?'1':'0')}catch{}
 };
 const docEl=document.documentElement;
@@ -601,6 +661,44 @@ document.addEventListener('webkitfullscreenchange',showFull);
 
 // 名单和礼物只存在此浏览器中。空名单种子表示公开演示。
 const embedded = [];
+const embeddedClues = [];
+// 编号谜面独立于现场名单。临时导入的谜面按姓名匹配，随各模式的进度保存。
+const numberClues=[
+ ['我在起跑线上等','比零只多走一步'],
+ ['一只翅膀飞不远','添上伙伴才成双'],
+ ['桃园结义几兄弟','恰如鼎足分天下'],
+ ['春夏秋冬轮流来','东南西北各一方'],
+ ['一只手上几兄弟','握成拳头藏起来'],
+ ['窗前落下一朵雪','数数冰花几个角'],
+ ['赤橙黄绿青蓝紫','雨后彩桥几道光'],
+ ['上下两圈腰身细','横躺竟然无穷尽'],
+ ['一位数中我最大','翻个跟头小了仨'],
+ ['两手摊开数手指','写成汉字像路口'],
+ ['两根竹竿并肩立','刚过十来排第一'],
+ ['钟面上我站最高','月历翻完一整年'],
+ ['一打鸡蛋排排坐','又来一枚凑热闹'],
+ ['日历翻完两星期','今晚过后月正圆']
+];
+function readRoster(text){
+ const names=[],clues=[];
+ for(const line of text.split(/[\r\n]+/)){
+   if(!line.includes('｜')){names.push(...splitNames(line));continue}
+   const [name,...lines]=line.split('｜').map(trimName);
+   names.push(name);clues.push({name,lines});
+ }
+ return {people:names,clues};
+}
+function rosterText(data){
+ return data.people.map(name=>[name,...(data.clues?.find(c=>c.name===name)?.lines||[])].join('｜')).join('\n');
+}
+function puzzle(r){
+ const name=state.people[r.p],code=parseID(name);
+ const custom=state.clues?.find(c=>c.name===name)?.lines||embeddedClues[embedded.indexOf(name)];
+ if(custom)return [custom,'猜一位伙伴'];
+ const n=code?Number(code):r.p+1;
+ const lines=numberClues[n-1]||['把我和七相加','答案正好是'+(n+7)];
+ return [lines,code?'猜一个编号':'按名单顺序猜人'];
+}
 const isLocal = embedded.length>0;
 const dbName='tagsys-gala-2026-'+(isLocal?'host':'public');
 const seedPeople=()=>isLocal ? embedded.slice() : Array.from({length:14},(_,i)=>pad(i+1)+' 号');
@@ -634,6 +732,7 @@ const giftFor=(s,r)=>s.gifts.find(g=>g.id===r.g);
 function validate(s){
  if(!s.people.length||s.people.length>maxPeople||s.people.some(n=>!n||[...n].length>18))return '请填写 1 至 100 人，每个名字最多 18 个字。';
  if(new Set(s.people).size!==s.people.length)return '名单里有重名，请加上可区分的后缀。';
+ if(s.clues?.some(c=>c.lines.length!==2||c.lines.some(line=>!line||[...line].length>12)||c.lines.join('').includes(c.name)))return '请按「姓名｜上句｜下句」填写，每句 1 至 12 字，谜面不含答案。';
  if(!s.gifts.length||s.gifts.length>maxGifts||s.gifts.some((g,i)=>g.id!==i+1||[...g.name].length>32))return '礼物限 1 至 300 份，名称最多 32 个字。';
  if(s.gifts.some(g=>g.photo&&!/^data:image\/(jpeg|webp|png);base64,/.test(g.photo)))return '图片格式有误，请重新选择。';
  if(s.records.some(r=>!s.people[r.p]||!giftFor(s,r))||new Set(s.records.map(r=>r.p)).size!==s.records.length||new Set(s.records.map(r=>r.g)).size!==s.records.length)return '记录与清单不一致，请核对后再操作。';
@@ -747,12 +846,16 @@ function cardArt(index){
 }
 function render(arrive=false){
  const t=++ticket;
+ clearShower();silence();
+ $('awards').replaceChildren();$('stage').classList.remove('depart');
  phase='idle';
  $('focus').hidden=true;$('stage').inert=false;
  document.body.classList.toggle('live',mode==='live');
  one('span',$('mode')).textContent=modeName(mode);
- const cards=$('cards'),pool=remainingPeople(state);
+ const cards=$('cards');
  cards.replaceChildren();cards.className='';
+ if(state.round){$('draw').disabled=true;present(t);return}
+ const pool=remainingPeople(state);
  $('empty').hidden=!!pool.length;
  $('finishNote').textContent='共 '+state.records.length+' 人领取，剩余 '+remainingGifts(state).length+' 份礼物';
  for(const [i,id] of pool.entries()){
@@ -769,11 +872,10 @@ function render(arrive=false){
    if(arrive&&!reduce.matches)card.animate([{opacity:0,transform:'translateY(16%) rotateY(-24deg) scale(.88)'},{opacity:1,transform:'none'}],{duration:520,delay:52*i,easing:'cubic-bezier(.18,.68,.25,1)',fill:'backwards'});
  }
  layout();setStatus();
- if(state.round)present(t);
 }
 let order=[],autoPick=false;
 function animation(target,frames,options){
- if(reduce.matches)return Promise.resolve();
+ if(reduce.matches||document.hidden)return Promise.resolve();
  return target.animate(frames,options).finished.catch(()=>{});
 }
 async function start(fast=false){
@@ -809,19 +911,22 @@ async function start(fast=false){
  cards.forEach((card,i)=>{
    card.style.zIndex='';card.disabled=false;card.setAttribute('aria-label','翻开第 '+(i+1)+' 张牌');
  });
+ const landing=randomInt(cards.length);
  if(!reduce.matches){
-   const beats=fast?[80,100,135,190,270]:[92,105,124,148,182,226,283,368,480];
-   let next=randomInt(cards.length);
-   for(const interval of beats){
+   const beats=fast?[80,100,135,190,250]:[92,105,124,148,182,226,283,368,480];
+   let next=(landing+cards.length-(beats.length-1)%cards.length)%cards.length;
+   for(const [i,interval] of beats.entries()){
      if(t!==ticket||phase!=='choose')return;
      const card=cards[next];card.classList.add('beat');
-     tone(104,.19,.11,0,.48);tone(88,.15,.065,.081,.48);
+     heartbeat();
      await wait(interval);
+     if(t!==ticket||phase!=='choose')return;
+     if(autoPick&&i===beats.length-1&&!$('panel').open)break;
      card.classList.remove('beat');
      next=(next+1)%cards.length;
    }
  }
- if(autoPick&&phase==='choose'&&t===ticket)lock(randomInt(cards.length));
+ if(autoPick&&phase==='choose'&&t===ticket)lock(landing);
 }
 async function lock(index){
  if(phase!=='choose'||state.round||$('panel').open)return;
@@ -830,16 +935,23 @@ async function lock(index){
  const t=++ticket;
  phase='locking';activateSound();
  const deck=[...$('cards').children];
- for(const card of deck){card.disabled=true;card.classList.remove('beat')}
- $('draw').disabled=true;
  const positions=order.length===2?[index,1-index]:[index];
- const rects=positions.map(i=>deck[i].getBoundingClientRect());
+ const sources=positions.map(i=>deck[i]);
+ // 固定悬停时的实际高度，按压和存档并行。先锁归属，动画绝不产生抽取结果。
+ const offsets=sources.map(card=>getComputedStyle(card).translate);
+ sources.forEach((card,i)=>{card.style.translate=offsets[i];card.classList.add('picked')});
+ for(const card of deck){card.disabled=true;card.classList.remove('beat')}
+ $('draw').disabled=$('historyBtn').disabled=true;
  const gifts=shuffle(available);
  const chosen=positions.map((k,i)=>({p:order[k],g:gifts[i].id}));
- const next={...state,records:state.records.concat(chosen),round:{count:chosen.length,shown:false}};
+ // 压轴时按原来的左右位置保存，刷新后两人仍各在原位。
+ if(positions.length===2&&index===1){sources.reverse();chosen.reverse()}
+ const next={...state,records:state.records.concat(chosen),round:{count:chosen.length,guessing:true,shown:false}};
+ const press=sources.map(card=>animation(card,[{transform:'scale(1)'},{transform:'scale(.932)'}],{duration:82,easing:'ease-out',fill:'forwards'}));
+ heartbeat(.78);
  try{
-   await persist(next);
-   if(t===ticket)present(t,rects);
+   await Promise.all([persist(next),...press]);
+   if(t===ticket)await present(t,sources);
  }catch(e){await recover(e)}
 }
 const boxArt='<svg class="parcel" viewBox="0 0 240 240" aria-hidden="true"><use href="#boxBase"/><g class="lid"><use href="#boxLid"/></g><g class="magic"><ellipse cx="122" cy="103" rx="115" ry="44" fill="url(#fire)"/><use href="#star" transform="translate(120 92) scale(2.1)" color="#fff"/><use href="#star" transform="translate(67 98)" color="#fff"/><use href="#star" transform="translate(163 82) scale(1.2)" color="#fff"/><use href="#star" transform="translate(205 52) scale(.75)" color="#aeceff"/><use href="#star" transform="translate(32 57) scale(1.1)" color="#d0e6ff"/></g></svg>';
@@ -859,52 +971,177 @@ function displayGift(card,r){
  card.classList.remove('opening');card.classList.add('shown');
 }
 function finishReveal(){
- const duo=state.round.count===2;
- phase=state.round.shown?'view':'sealed';
+ const duo=state.round.count===2,guess=!!state.round.guessing;
+ phase=guess?'guess':state.round.shown?'view':'sealed';
+ $('answerBtn').hidden=$('answerBtn').disabled=!guess;
+ $('openBtn').hidden=$('openBtn').disabled=guess;
+ if(guess){
+   setHeading(duo?'压轴双人猜谜':'猜猜我是谁');
+   $('heroHint').textContent=duo?'猜好后点击，同时揭晓两位伙伴':'猜好后点击揭晓';
+   return;
+ }
  setHeading(phase==='view'?'恭喜获奖':duo?'压轴双人揭晓':'幸运时刻');
  $('openBtn').textContent=phase==='view'?(remainingPeople(state).length?'继续抽奖':'查看记录'):duo?'一起拆开礼物':'拆开礼物';
  $('heroHint').innerHTML=phase==='view'?'按 '+sleepKey+' 继续':duo?'两份礼物将同时揭晓':'请本人点击，或按 '+sleepKey+' 拆开';
- $('openBtn').disabled=false;
 }
-async function present(t,rects){
+// 按下的牌背直接移入舞台，用原牌与落点的中心差还原首帧。
+function takeOff(card,from,to){
+ const dx=from.left-to.left+(from.width-to.width)/2,dy=from.top-to.top+(from.height-to.height)/2;
+ const scale=from.width/to.width,dir=dx>0?1:-1;
+ const arc=Math.min(to.width*.25,Math.hypot(dx,dy)*.16+to.width*.07);
+ const path=(k,lift,tilt,size)=>'perspective('+to.width*4+'px) translate3d('+dx*k+'px,'+(dy*k-arc*lift)+'px,0) rotateX('+tilt*11+'deg) rotateY('+dir*tilt*16+'deg) rotateZ('+dir*tilt*6+'deg) scale('+size+')';
+ return animation(card,[
+  {transform:path(1,0,0,scale)},
+  {transform:path(.91,.45,.76,scale+.165*(1-scale)+.055),offset:.16},
+  {transform:path(.55,1,1,scale+.58*(1-scale)+.042),offset:.39},
+  {transform:path(.135,.56,.47,1-.11*(1-scale)),offset:.67},
+  {transform:path(0,0,-.055,1.024),offset:.86},
+  {transform:path(0,0,0,1)}
+ ],{duration:540,easing:'cubic-bezier(.28,.41,.45,1)'});
+}
+function starfall(card,bounds){
+ const layer=el('div','motes');layer.setAttribute('aria-hidden','true');card.prepend(layer);
+ for(let i=0;i<15;i++){
+   const theta=i*2.4,r=.92+.32*(i%4)/3;
+   const point=(k,a)=>'translate('+Math.cos(theta+a)*r*bounds.width*k+'px,'+Math.sin(theta+a)*r*bounds.height*k*.71+'px)';
+   const mote=el('i');layer.append(mote);
+   animation(mote,[{transform:point(1,0),opacity:0},{transform:point(.86,.1),opacity:.91,offset:.36},
+    {transform:point(.52,.2),opacity:.8,offset:.8},{transform:point(.22,.23),opacity:0}],
+    {duration:600+i%4*62,delay:265+i%5*64,easing:'ease-in'});
+ }
+}
+function tremble(card){
+ // 三个逐渐增强的短拍，最后留一拍静止。
+ const angles=[0,-.36,.34,-.73,.79,-1.4,1.29,0,0];
+ return animation(card,angles.map((a,i)=>({
+   offset:[0,.12,.24,.34,.45,.55,.65,.72,1][i],
+   transform:'translateX('+a*.79+'%) rotate('+a+'deg)'
+ })),{duration:450});
+}
+function turn(card){
+ const deck=one('.deck',card);
+ // 侧边经过正中时放慢，再轻轻越过正面回正。
+ return animation(deck,[
+   {transform:'rotateY(0deg) scale(1)',easing:'cubic-bezier(.43,0,.31,1)'},
+   {transform:'rotateY(87deg) scale(1.02)',offset:.34},
+   {transform:'rotateY(93deg) scale(1.02)',offset:.49,easing:'cubic-bezier(.48,0,.22,1)'},
+   {transform:'rotateY(185deg) scale(1.043)',offset:.79,easing:'ease-out'},
+   {transform:'rotateY(180deg) scale(1)'}
+ ],{duration:700});
+}
+const crescent='<svg class="crescent" viewBox="0 0 152 108" aria-hidden="true"><circle cx="76" cy="53" r="56" fill="url(#halo)"/><circle cx="76" cy="53" r="44" fill="none" stroke="#bedbff" stroke-opacity=".27"/><circle cx="76" cy="53" r="37" fill="none" stroke="#bedbff" stroke-opacity=".4" stroke-dasharray="1.4 4"/><path d="M86 25A30 30 0 1 0 105 61Q86 73 72 54Q64 38 86 25" fill="url(#lunar)"/><ellipse cx="76" cy="54" rx="64" ry="14" transform="rotate(-20 76 54)" stroke="url(#ice)" stroke-width="1.4" fill="none"/><use href="#star" transform="translate(96 40) scale(1.2)" color="#fff"/><use href="#star" transform="translate(42 25) scale(.57)" color="#c6e3ff"/><use href="#star" transform="translate(126 76) scale(.45)" color="#d9eaff"/></svg>';
+function showPuzzle(card,r){
+ const [lines,kind]=puzzle(r);
+ const panel=el('div','enigma'),verse=el('div','verse');
+ panel.innerHTML=crescent;
+ const length=Math.max(...lines.map(line=>[...line].length));
+ if(length>7)verse.style.fontSize='calc(var(--w)*'+(.85/length)+')';
+ lines.forEach(line=>verse.append(el('span','',line)));
+ panel.append(verse,el('div','kind',kind));
+ one('.award',card).append(panel);
+}
+function showName(card,r){
+ const award=one('.award',card);
+ one('.enigma',award)?.remove();
+ const person=el('div','person foil'),box=el('div','package');
+ box.innerHTML=boxArt;
+ award.append(person,box,el('div','detail','专属神秘礼物'));
+ const name=state.people[r.p],n=[...name].length;
+ person.textContent=name;
+ if(parseID(name))person.classList.add('num');
+ else if(n>4)person.style.fontSize='calc(var(--w)*'+Math.min(.134,.76/Math.min(9,n))+')';
+ if(state.round.shown)displayGift(card,r);
+}
+async function answer(){
+ if(phase!=='guess'||!state.round?.guessing)return;
+ const t=++ticket,cards=all('.medal',$('awards'));
+ phase='answering';$('answerBtn').disabled=true;activateSound();
+ try{
+   await persist({...state,round:{...state.round,guessing:false}});
+   if(t!==ticket)return;
+   const records=state.records.slice(-state.round.count);
+   $('awards').classList.add('answering');tone(392,.35,.046);
+   await Promise.all(cards.map(card=>animation(one('.deck',card),[
+     {transform:'rotateY(180deg)'},{transform:'rotateY(269deg)'}
+   ],{duration:210,easing:'ease-in',fill:'forwards'})));
+   if(t!==ticket)return;
+   cards.forEach((card,i)=>{
+     one('.deck',card).getAnimations().forEach(a=>a.cancel());
+     showName(card,records[i]);
+   });
+   tone(659,.65,.055);tone(988,.68,.027,.085);
+   await Promise.all(cards.map(card=>animation(one('.deck',card),[
+     {transform:'rotateY(91deg)'},{transform:'rotateY(182deg) scale(1.02)',offset:.74},{transform:'rotateY(180deg)'}
+   ],{duration:350,easing:'ease-out'})));
+   if(reduce.matches)await briefFade();
+   if(t!==ticket)return;
+   $('awards').classList.remove('answering');
+   finishReveal();
+ }catch(e){await recover(e)}
+}
+function briefFade(){
+ if(document.hidden)return Promise.resolve();
+ return $('awards').animate([{opacity:0},{opacity:1}],{duration:130}).finished.catch(()=>{});
+}
+async function present(t,sources){
  phase='presenting';
  const records=state.records.slice(-state.round.count),duo=records.length===2;
- $('stage').inert=true;$('focus').hidden=false;$('focus').scrollTop=0;
+ const fly=sources&&!reduce.matches&&!document.hidden;
+ const rects=fly&&sources.map(card=>card.getBoundingClientRect());
+ const focus=$('focus'),holder=$('awards');
+ $('stage').classList.toggle('depart',!!fly);
+ $('stage').inert=true;focus.classList.toggle('arrival',!!fly);
+ focus.hidden=false;focus.scrollTop=0;
  $('reveal').classList.toggle('duo',duo);
- setHeading(duo?'压轴双人揭晓':'幸运时刻');
- $('openBtn').textContent='即将揭晓';$('openBtn').disabled=true;$('heroHint').textContent='';
- const holder=$('awards');holder.classList.remove('down');holder.replaceChildren();
+ const guessing=!!state.round.guessing;
+ setHeading(guessing?(duo?'压轴双人猜谜':'猜猜我是谁'):(duo?'压轴双人揭晓':'幸运时刻'));
+ $('openBtn').disabled=$('answerBtn').disabled=true;
+ $('answerBtn').hidden=!guessing;$('openBtn').hidden=guessing;
+ $('heroHint').textContent='';
+ // 已抽身份不能从辅助标签、后台名单或重载后的空位推断。
+ body.replaceChildren();
+ all('.front',$('cards')).forEach(front=>front.remove());
+ holder.className='';holder.replaceChildren();
  const faces=records.map((r,i)=>{
    const card=el('div','medal');
-   card.innerHTML='<div class="deck"><div class="face">'+frame('wave')+'</div><div class="award">'+frame('simple')+'<div class="person foil"></div><div class="package">'+boxArt+'</div><div class="detail">专属神秘礼物</div></div></div>';
-   const name=state.people[r.p],person=one('.person',card),n=[...name].length;
-   person.textContent=name;
-   if(parseID(name))person.classList.add('num');
-   else if(n>4)person.style.fontSize='calc(var(--w)*'+Math.min(.134,.76/Math.min(9,n))+')';
-   if(state.round.shown)displayGift(card,r);
+   card.innerHTML='<div class="moon"></div><div class="wake"></div><div class="sleeve"><div class="deck"><div class="award">'+frame('simple')+'</div></div></div>';
+   if(fly){
+     const source=sources[i],back=one('.back',source);
+     source.style.visibility='hidden';source.getAnimations().forEach(a=>a.cancel());
+     back.classList.remove('back');back.append(el('i','rim'));one('.deck',card).prepend(back);
+   }
+   if(guessing)showPuzzle(card,r);else showName(card,r);
    holder.append(card);
    return card;
  });
- if(rects&&!reduce.matches){
-   await Promise.all(faces.map((card,i)=>{
-     const b=card.getBoundingClientRect(),a=rects[i];
-     const dx=a.left-b.left+(a.width-b.width)/2,dy=a.top-b.top+(a.height-b.height)/2;
-     return animation(card,[{transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+')'},{transform:'none'}],{duration:510,easing:'cubic-bezier(.18,.69,.24,1)'});
-   }));
+ if(fly){
+   const targets=faces.map(card=>card.getBoundingClientRect());
+   const flights=faces.map((card,i)=>takeOff(card,rects[i],targets[i]));
+   faces.forEach((card,i)=>starfall(card,targets[i]));
+   await Promise.all(flights);
    if(t!==ticket)return;
-   await wait(1260);
+   heartbeat(.86);heartbeat(1.09,.229);
+   await Promise.all(faces.map(tremble));
    if(t!==ticket)return;
-   tone(523,.68,.052);tone(784,.75,.05,.095);
-   holder.classList.add('down');
-   await wait(575);
+   holder.classList.add('down','turning');
+   const turns=faces.map(turn);
+   await wait(270);
+   if(t!==ticket)return;
+   tone(523,.68,.052,.103);tone(784,.75,.05,.198);
+   await Promise.all(turns);
+   if(t!==ticket)return;
+   all('.face,.motes',holder).forEach(layer=>layer.remove());
  }else{
-   for(const card of faces)one('.deck',card).style.transition='none';
    holder.classList.add('down');
+   if(sources)await briefFade();
+   if(t!==ticket)return;
  }
- if(t===ticket)finishReveal();
+ $('cards').replaceChildren();$('stats').replaceChildren();$('hint').replaceChildren();
+ focus.classList.remove('arrival');
+ finishReveal();
 }
 async function unwrap(){
- if(phase!=='sealed'||!state.round||state.round.shown)return;
+ if(phase!=='sealed'||!state.round||state.round.guessing||state.round.shown)return;
  phase='opening';$('openBtn').disabled=true;activateSound();
  const t=++ticket;
  try{
@@ -913,12 +1150,14 @@ async function unwrap(){
    $('openBtn').textContent='正在拆开';$('heroHint').textContent='';
    const cards=all('.medal',$('awards'));
    cards.forEach(card=>card.classList.add('opening'));
-   tone(294,.28,.06);tone(392,.25,.045,.27);tone(587,.55,.045,.5);
-   await wait(1460);
+   tone(294,.28,.06);tone(392,.25,.045,.21);tone(587,.55,.045,.42);
+   await wait(1150);
    if(t!==ticket)return;
    const records=state.records.slice(-state.round.count);
    cards.forEach((card,i)=>displayGift(card,records[i]));
-   celebrate();chord();finishReveal();
+   celebrate();chord();
+   if(reduce.matches)await briefFade();
+   if(t===ticket)finishReveal();
  }catch(e){await recover(e)}
 }
 async function proceed(){
@@ -939,7 +1178,9 @@ function primary(fast){
  else if(phase==='view')proceed();
 }
 $('draw').onclick=()=>primary(false);
-$('openBtn').onclick=()=>primary(false);
+// 猜谜没有计时器。只有明确激活揭晓按钮才展示答案，空格不跨过这一关。
+$('answerBtn').onclick=e=>{if(e.detail<=1)answer()};
+$('openBtn').onclick=e=>{if(e.detail<=1)primary(false)};
 window.addEventListener('keydown',e=>{
  if(e.code!=='Space'||e.ctrlKey||e.metaKey||e.altKey||$('panel').open||$('confirmBox').open)return;
  e.preventDefault();
@@ -964,7 +1205,7 @@ function panel(which){
    // 只允许在选牌期间查看已完成记录，不在此处重排已洗好的牌。
    if(which!=='history')return toast('请先完成本轮翻牌，再修改设置。');
  }
- draft=copy(state);rawNames=draft.people.join('\n');dirty=false;
+ draft=copy(state);rawNames=rosterText(draft);dirty=false;
  $('panel').showModal();paintTab(which);
 }
 function paintTab(which){
@@ -1014,13 +1255,14 @@ function paintHistory(){
 }
 function paintNames(){
  const drawn=draft.records.length>0;
- body.append(el('p','desc',drawn?'已开始抽奖，名单顺序和人数已锁定。仅可在原位置修正姓名，已抽记录会同步更正。':'每行一人，也可用逗号分隔。可直接粘贴或拖入纯文本名单。重名请加以区分。'));
+ body.append(el('p','desc',drawn?'已开始抽奖，名单顺序和人数已锁定。仅可在原位置修正姓名，已抽记录会同步更正。':'每行一人，可粘贴或拖入纯文本。自带谜面请写成「姓名｜上句｜下句」，每句最多 12 字。没有配套谜面时按名单顺序猜人。'));
  if(drawn){
    const list=el('div');list.id='fixList';
    draft.people.forEach((name,i)=>{
      const row=el('div','listrow'),input=el('input');
      input.value=name;input.maxLength=18;input.setAttribute('aria-label','更正第 '+(i+1)+' 位姓名');
-     input.oninput=()=>{draft.people[i]=trimName(input.value);changed()};
+     const clue=draft.clues?.find(c=>c.name===name);
+     input.oninput=()=>{draft.people[i]=trimName(input.value);if(clue)clue.name=draft.people[i];changed()};
      row.append(el('small','numtag',pad(i+1)),input,el('small','numtag',draft.records.some(r=>r.p===i)?'已抽':'待抽'));list.append(row);
    });
    body.append(list);
@@ -1030,8 +1272,9 @@ function paintNames(){
    const input=el('textarea');input.id='names';input.rows=9;input.placeholder='在这里粘贴参与名单';input.setAttribute('aria-label','参与名单');input.value=rawNames;input.spellcheck=false;
    body.append(tools,input);
    function refresh(){
-     rawNames=input.value;draft.people=splitNames(rawNames);
-     $('peopleCount').textContent='参与者共 '+draft.people.length+' 人';
+     rawNames=input.value;Object.assign(draft,readRoster(rawNames));
+     const paired=draft.people.filter(n=>embedded.includes(n)||draft.clues.some(c=>c.name===n)).length;
+     $('peopleCount').textContent='参与者共 '+draft.people.length+' 人'+(paired?' · 配套谜面 '+paired+' 道':'');
    }
    refresh();
    input.oninput=()=>{changed();refresh()};
@@ -1049,7 +1292,7 @@ async function readList(file){
  try{
    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
    if(text.includes('\0')||!splitNames(text).length)throw new Error();
-   rawNames=text;draft.people=splitNames(rawNames);changed();paintTab('people');
+   rawNames=text;changed();paintTab('people');
    notify('已读入 '+draft.people.length+' 人，请核对后保存。');
  }catch{notify('无法读取名单，请使用通用编码的纯文本文件，或直接粘贴名单。')}
  finally{busy(false)}
@@ -1209,7 +1452,7 @@ async function save(){
      await persist(draft);dirty=false;draft=copy(state);
    }
    if(switching){
-     if(carry)other=await persist({...other,people:state.people,gifts:state.gifts},target);
+     if(carry)other=await persist({...other,people:state.people,clues:state.clues,gifts:state.gifts},target);
      mode=target;state=other;storeMode();
    }
    $('panel').close();render();
@@ -1260,7 +1503,7 @@ async function boot(){
      channel.onmessage=e=>{if(e.data.mode===mode&&e.data.v>state.v)sync().catch(()=>toast(dbError))};
    }
    window.addEventListener('pageshow',()=>sync().catch(()=>toast(dbError)));
-   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync().catch(()=>toast(dbError))});
+   document.addEventListener('visibilitychange',()=>{if(document.hidden){clearShower();silence()}else sync().catch(()=>toast(dbError))});
    render(true);
  }catch(e){
    $('draw').textContent='重新加载';$('draw').disabled=false;
