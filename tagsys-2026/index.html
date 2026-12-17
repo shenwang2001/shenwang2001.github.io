@@ -765,7 +765,14 @@ function puzzle(r){
 }
 const isLocal = embedded.length>0;
 const dbName='tagsys-gala-2026-'+(isLocal?'host':'public');
-const seedPeople=()=>isLocal ? embedded.slice() : Array.from({length:14},(_,i)=>pad(i+1)+' 号');
+const seedPeople=()=>isLocal ? embedded.slice() : Array.from({length:13},(_,i)=>pad(i+1)+' 号');
+const oldSample=s=>s.people.length===14&&s.people.every((name,i)=>name===pad(i+1)+' 号');
+const freshPeople=s=>oldSample(s)?seedPeople():s.people;
+async function refreshSample(key){
+ const s=await access(key),people=seedPeople();
+ if(!oldSample(s)||validate(s)||s.records.some(r=>r.p>=people.length))return;
+ try{await persist({...s,people},key)}catch(e){if(e.message!=='stale')throw e}
+}
 const gift=id=>({id,name:'',photo:''});
 const blank=()=>({v:0,people:seedPeople(),gifts:Array.from({length:14},(_,i)=>gift(i+1)),records:[],round:null});
 const trimName=s=>s.trim().replace(/\s+/g,' ');
@@ -1670,7 +1677,7 @@ async function save(){
      await persist(draft);dirty=false;draft=copy(state);
    }
    if(switching){
-     if(carry)other=await persist({...other,people:state.people,clues:state.clues,gifts:state.gifts},target);
+     if(carry)other=await persist({...other,people:freshPeople(state),clues:state.clues,gifts:state.gifts},target);
      mode=target;state=other;storeMode();
    }
    $('panel').close();render();
@@ -1690,10 +1697,10 @@ $('cancel').onclick=$('closePanel').onclick=closePanel;
 $('save').onclick=save;
 $('reset').onclick=async()=>{
  if(working||phase!=='idle')return;
- if(!await confirmAction('重置'+modeName(mode)+'进度？','将清空此模式的 '+state.records.length+' 条抽奖记录，所有人和礼物重新入池。已保存的名单及礼物详情保留，未保存的修改会放弃。\n此操作无法撤销。','确认重置'))return;
+ if(!await confirmAction('重置'+modeName(mode)+'进度？','将清空此模式的 '+state.records.length+' 条抽奖记录，所有人和礼物重新入池。'+(oldSample(state)?'重置后恢复默认编号，礼物详情保留。':'已保存的名单及礼物详情保留，')+'未保存的修改会放弃。\n此操作无法撤销。','确认重置'))return;
  busy(true);
  try{
-   await persist({...state,records:[],round:null});
+   await persist({...state,people:freshPeople(state),records:[],round:null});
    $('panel').close();render(true);toast('已重置'+modeName(mode)+'进度');
  }catch(e){await recover(e)}
  finally{busy(false)}
@@ -1720,6 +1727,7 @@ async function boot(){
    try{selected=localStorage.getItem(dbName+'-mode');sound=localStorage.getItem('ts-26-sound')!=='0'}catch{}
    mode=(selected||await access('resumeMode'))==='live'?'live':'demo';
    showSound();
+   await refreshSample('demo');await refreshSample('live');
    state=await access(mode);
    const error=validate(state);if(error)throw new Error(error);
    if(window.BroadcastChannel){
