@@ -79,7 +79,7 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 #empty{font-family:var(--display);text-align:center;color:var(--pale);font-size:clamp(25px,min(4.2vw,6vh),90px);letter-spacing:.13em;text-shadow:0 0 40px #73a0e955}
 #empty .icon{width:1.9em;height:1.9em;margin:0 auto .6em;color:#bfd7fd}
 #empty p{font:400 .47em/1.8 sans-serif;margin-top:.8em;letter-spacing:.12em}
-/* 聚光灯与拆礼物。只让背景退场，不给移动中的牌套用全屏淡入。 */
+/* 聚光灯。只让背景退场，不给移动中的牌套用全屏淡入。 */
 #stage[inert]{opacity:0}
 #stage.depart[inert]{animation:fade .49s ease-in reverse}
 #stage[inert] :is(.mast,#footer){opacity:0;transition:opacity .24s}
@@ -122,31 +122,18 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 @keyframes ripple{0%{opacity:0;transform:scale(.59)}16%{opacity:.79}100%{opacity:0;transform:scale(1.64)}}
 .award{position:absolute;inset:0;isolation:isolate;text-align:center;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:9% / 6.4%;background:linear-gradient(140deg,#9cb6e1,#536995 32%,#33496a 60%,#58709e);overflow:hidden;box-shadow:0 18px 50px #010b1b8a,0 0 60px #89bbff17}
 .award:before{background:radial-gradient(ellipse at 50% 58%,#2e4f7e,#182d52 50%,#0b1a33 88%);inset:1px}
-.award .person,.award .detail,.award .package{position:absolute;left:50%;width:84%;transform:translate(-50%,-50%)}
-.award .person{top:22.5%;font:700 calc(var(--w)*.15)/1.05 var(--display);overflow-wrap:anywhere;font-size:calc(var(--w)*.136);font-weight:500}
-.person.num{font-family:var(--roman),var(--display);font-size:calc(var(--w)*.157)}
-.package{top:54%;aspect-ratio:1;display:flex;justify-content:center;align-items:center}
-.package:before{content:"";position:absolute;inset:-10%;border-radius:50%;background:repeating-conic-gradient(transparent 0 4deg,#9dcfff24 5deg,transparent 6deg 10deg),radial-gradient(#c6deff91 0%,#609eff29 48%,transparent 62%);mask-image:radial-gradient(black 10%,transparent 70%)}
-.parcel{width:100%;position:relative;filter:drop-shadow(0 8px 12px #02091975)}
-.lid{transform-origin:50% 42%}
-.opening .parcel{animation:rattle .5s ease-in-out}
-.opening .lid{animation:lift .78s .4s cubic-bezier(.17,.85,.3,1.08) both}
-.shown .lid{transform:translate(9%,-14%) rotate(9deg)}
-.magic{opacity:0;transform-origin:center}
-.shown .magic,.opening .magic{opacity:1}
-.opening .magic{animation:twinkle .64s .5s both}
-.opening .package:before{animation:shine .79s .38s both}
-.package img{display:block;position:relative;object-fit:contain;border-radius:6%;max-width:94%;max-height:73%;box-shadow:0 8px 20px #0008}
-.detail{top:83%;font:400 calc(var(--w)*.061)/1.28 var(--display);color:#c3daff;overflow-wrap:anywhere}
-.detail small{display:block;font:500 calc(var(--w)*.048)/1.6 sans-serif;letter-spacing:.16em;margin-bottom:.16em;color:#c3daff;font-weight:400;font-size:calc(var(--w)*.052);line-height:1.45}
-.detail strong{display:block;font-size:calc(var(--w)*.091);font-weight:500;color:#fff}
-.shown .detail{top:79.5%;animation:rise .45s both}
-.award .package{transition:width .48s ease,top .48s ease}
-.medal:is(.opening,.shown) .package{width:65%;top:51.5%}
-.shown .package:has(img){width:78%;top:50.5%}
-.opening .detail{opacity:0}
-
-.shown img{animation:fade .45s both}
+ .award .person{max-width:90%;overflow-wrap:anywhere;font:600 calc(var(--w)*.228)/1.28 var(--display);letter-spacing:.045em;text-indent:.045em}
+.winner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding-bottom:4%}
+.winner .crescent{width:41%;height:20%}
+.winner .kind{font-size:calc(var(--w)*.058)}
+.person.num{font-family:var(--roman),var(--display);font-size:calc(var(--w)*.222)}
+#closing{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;cursor:default;color:#eaf2ff;padding-bottom:5vh}
+#closing h2{display:flex;align-items:center;justify-content:center;font-size:min(7vh,6vw);font-weight:500;line-height:1.38;text-shadow:0 4px 36px #a6caff50}
+#closing h2 b{font-weight:500;letter-spacing:.14em;text-indent:.14em}
+#closing h2 span{display:grid;place-items:center;width:1.62em;height:1.62em;font-family:serif;font-size:.92em;color:#daeaff;text-shadow:0 0 .38em #9ccaff88}
+#closing p{font:400 min(3.1vh,2.8vw)/1.5 var(--display);letter-spacing:.3em;text-indent:.3em;margin-top:1.6vh;color:#c7defd}
+#closeMoon{width:min(24vw,24vh);height:16.5vh;margin-bottom:3vh}
+#closeMoon svg{width:100%;height:100%;filter:drop-shadow(0 0 20px #91beff86)}
 .hero-actions{flex-direction:column;min-height:10vh;transition:opacity .22s}
 .hero-actions .primary{margin:0}
 /* 让舞台换景，保留固定的操作区。 */
@@ -182,13 +169,9 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 #confirmBox .mini.filled{min-width:8.5em}
 #confirmBox .dbody{color:#cad9f2;line-height:1.8}
 #confirmBox .dhead{padding-bottom:0}
-@keyframes shine{0%{opacity:.55;transform:scale(.77)}52%{opacity:1;transform:scale(1.14)}100%{transform:scale(1)}}
-@keyframes rattle{15%,55%{transform:translateY(-2%) rotate(-4deg)}35%,75%{transform:rotate(4deg)}90%{transform:translateY(2%) scaleY(.95)}}
-@keyframes lift{0%{transform:none}65%{transform:translate(12%,-24%) rotate(15deg)}100%{transform:translate(9%,-14%) rotate(9deg)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes twinkle{from{opacity:0;transform:translateY(8%) scale(.45)}78%{opacity:1;transform:scale(1.1)}}
 @keyframes rise{from{opacity:0;translate:0 10px}}
-/* 猜谜时只组装谜面，点揭晓后才创建名字与礼盒。 */
+/* 猜谜时只组装谜面，点揭晓后才创建名字。 */
 @media (min-width:1024px) and (orientation:landscape){
  #reveal,#reveal.duo{--w:43vh}
 }
@@ -240,9 +223,8 @@ fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12p
 legend,summary{color:var(--accent);padding:0 .3em}
 summary{cursor:pointer}
 details{padding:4px 0}
-#giftList,#fixList,#past{list-style:none;padding:0;margin:0}
+#fixList,#past{list-style:none;padding:0;margin:0}
 .listrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #6581aa4d}
-.listrow .pic{width:48px;height:48px;object-fit:cover;border:1px solid #6581aa4d;border-radius:8px}
 .listrow .mini{padding:6px 10px;border-color:#7c97be5c;background:#748fc00d;color:#d8e6ff}
 .numtag{min-width:3.2em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#bdd7ff}
 .numtag small{display:block}
@@ -277,7 +259,6 @@ details{padding:4px 0}
  .stats strong{letter-spacing:.03em}.stats b{margin:0 1px}
  .dhead,.dfoot,.dbody,.tabbar{padding-inline:15px}.dbody{padding-block:12px}
  .dfoot{gap:7px}.mini{padding:6px 10px}.listrow{gap:7px}.listrow .mini{padding:6px}
- .listrow .pic{width:32px;height:38px}
  .numtag{min-width:2.9em;font-size:14px}.rowtools{gap:6px}.tabbar{gap:20px}
  .listrow input{padding:8px 6px}
 }
@@ -315,7 +296,6 @@ details{padding:4px 0}
   <symbol id="history" viewBox="0 0 24 24"><path d="M3 5V10H8 M3.1 10A9 9 0 1 1 4.4 17 M12 7V12L15.5 14"/></symbol>
   <symbol id="gear" viewBox="0 0 24 24"><path d="M9 4L10 2H14L15 4L17 5.2L19.3 5L21.5 8.5L20 10.6V13.4L21.5 15.5L19.3 19L17 18.8L15 20L14 22H10L9 20L7 18.8L4.7 19L2.5 15.5L4 13.4V10.6L2.5 8.5L4.7 5L7 5.2Z"/><circle cx="12" cy="12" r="3.6"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></symbol>
-  <symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx=".8"/><path d="M4 12V21H20V12M12 8V21M12 8C1 8 6 0 9 3Q11 4 12 8C23 8 18 0 15 3Q13 4 12 8Z"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></symbol>
   <!-- 月相、星轨与山脊均由内联图形绘制。 -->
   <linearGradient id="sky" x1="0" x2=".22" y2="1">
@@ -354,7 +334,7 @@ details{padding:4px 0}
    <use href="#star" transform="translate(50 9) scale(.38)" color="#f0f6ff"/>
    <path d="M22 9H43 M57 9H78" stroke="url(#ice)" fill="none" stroke-width=".3"/>
    <use href="#star" transform="translate(17 44) scale(.22)" color="#bacfea"/>
-   <use href="#star" transform="translate(83 75) scale(.32)" color="#c0d8f6"/>
+   <use href="#star" transform="translate(87 41) scale(.24)" color="#c0d8f6"/>
    <use href="#ranges" width="100" height="142" opacity=".62" transform="translate(0 17)"/>
   </symbol>
   <symbol id="wave" viewBox="0 0 100 142" preserveAspectRatio="none">
@@ -373,40 +353,6 @@ details{padding:4px 0}
    </g>
    <use href="#ranges" width="100" height="142" opacity=".42"/>
   </symbol>
-  <!-- 立体礼盒的不同受光面与缎带 -->
-  <linearGradient id="paper" x1=".25" y1="0" x2=".55" y2="1"><stop stop-color="#909dbb"/><stop offset=".29" stop-color="#edf3ff"/><stop offset=".82" stop-color="#c9d8f1"/><stop offset="1" stop-color="#a0b2d1"/></linearGradient>
-  <linearGradient id="side"><stop stop-color="#566b93"/><stop offset=".63" stop-color="#98adce"/><stop offset="1" stop-color="#879cbe"/></linearGradient>
-  <linearGradient id="ribbon"><stop stop-color="#223a68"/><stop offset=".2" stop-color="#4c70b4"/><stop offset=".52" stop-color="#7c9fda"/><stop offset=".77" stop-color="#4164a4"/><stop offset="1" stop-color="#1d3865"/></linearGradient>
-  <linearGradient id="fold" x1=".12" y1=".09" x2=".8" y2=".97"><stop stop-color="#dbeaff"/><stop offset=".18" stop-color="#496fbd"/><stop offset=".32" stop-color="#1b3a72"/><stop offset=".65" stop-color="#507cc4"/><stop offset=".84" stop-color="#b2cfff"/><stop offset="1" stop-color="#3a5c9d"/></linearGradient>
-  <radialGradient id="fire"><stop stop-color="#fff"/><stop offset=".21" stop-color="#effaff"/><stop offset=".48" stop-color="#bbdeff" stop-opacity=".8"/><stop offset="1" stop-color="#84b7ff" stop-opacity="0"/></radialGradient>
-  <g id="loop">
-   <path d="M0 0C-24-45-58-42-57-16Q-55 4-4 4Z" fill="url(#fold)" stroke="#96b1de" stroke-width=".8"/>
-   <path d="M-5 0Q-43-37-51-19Q-50-7-5 0Z" fill="url(#side)"/>
-   <path d="M-8-1Q-42-28-48-20Q-42-29-8-1" fill="#c2daff"/>
-   <path d="M-43-36Q-20-36-3-3Q-38-41-53-23Z" fill="url(#paper)"/>
-  </g>
-  <g id="boxLid" stroke-linejoin="round">
-   <path d="M20 114L114 89L216 108L155 149L60 138Z" fill="#47587b"/>
-   <path d="M20 92L111 75L216 88L148 113Z" fill="#f8fbff" stroke="#ffffff"/>
-   <path d="M20 92L147 107L147 132L20 115Z" fill="url(#paper)" stroke="#e3edff"/>
-   <path d="M147 107L216 88V110L147 132Z" fill="url(#side)" stroke="#cfdeef"/>
-   <path d="M20 112L147 129L216 107" stroke="#ffffff" fill="none" stroke-width=".65"/>
-   <path d="M69 98L97 101L97 125L69 122Z M171 100L191 95V118L171 124Z" fill="url(#ribbon)"/>
-   <path d="M69 98L137 78L158 81L97 101Z M171 100L60 84L80 80L191 95Z" fill="url(#fold)"/>
-   <path d="M118 87Q68 81 44 116L61 108L69 123Q80 100 118 91Z M116 86Q162 67 193 106L172 101L169 115Q148 88 116 87Z" fill="url(#fold)" stroke="#a5c5ff" stroke-width=".6"/>
-   <use href="#loop" transform="translate(116 87) rotate(7)"/>
-   <use href="#loop" transform="translate(115 87) scale(-1 1) rotate(12)"/>
-   <rect x="103" y="73" width="26" height="20" rx="7" fill="url(#ribbon)" stroke="#b0ccff"/>
-  </g>
-  <g id="boxBase">
-   <path d="M26 111L114 91L210 104L144 132Z" fill="#2c4d73" stroke="#e6efff" stroke-width="2"/>
-   <path d="M26 111L144 125V218L26 196Z" fill="url(#paper)" stroke="#acbfdb"/>
-   <path d="M144 125L210 104V190L144 218Z" fill="url(#side)" stroke="#a0afcf"/>
-   <path d="M30 116L140 130V213L30 193Z M148 129L206 110V187L148 212Z" fill="none" stroke="#d5e4f8"/>
-   <path d="M70 116L97 119V209L70 204Z M169 117L189 111V199L169 208Z" fill="url(#ribbon)"/>
-   <path d="M26 115L144 132L210 110V117L144 139L26 121Z" fill="#1c2741" opacity=".25"/>
-   <path d="M26 112L144 126L210 105" stroke="#eaf2ff" fill="none"/>
-  </g>
  </defs>
 </svg>
 <canvas id="theatre" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas>
@@ -434,7 +380,7 @@ details{padding:4px 0}
     <h2>本轮已暂停</h2>
     <p id="pauseNote"></p>
    </div>
-   <div id="empty" hidden><svg class="icon"><use href="#gift"/></svg>全员有礼<p id="finishNote"></p></div>
+   <div id="empty" hidden>全部揭晓<p id="finishNote"></p></div>
   </section>
   <footer id="footer">
    <div class="stats" id="stats" aria-live="polite"></div>
@@ -443,6 +389,11 @@ details{padding:4px 0}
   </footer>
  </main>
 </div>
+<section id="closing" hidden>
+ <div id="closeMoon" aria-hidden="true"></div>
+ <h2><span aria-hidden="true">✦</span><b class="foil">抽奖圆满结束</b><span aria-hidden="true">✦</span></h2>
+ <p>感谢每一位的参与</p>
+</section>
 <section id="standby" aria-labelledby="standbyTitle" hidden>
  <div id="standbyMoon" aria-hidden="true"></div>
  <h2 id="standbyTitle" class="foil"><span class="brand">TagSys</span> 2026 年会</h2>
@@ -457,13 +408,13 @@ details{padding:4px 0}
  <div id="reveal">
   <h2 id="headline"><svg class="needle"><use href="#needle"/></svg><span></span><svg class="needle mirror"><use href="#needle"/></svg></h2>
   <div id="awards" aria-live="polite"></div>
-  <div class="hero-actions"><button id="answerBtn" class="primary" disabled hidden>揭晓答案</button><button id="openBtn" class="primary">拆开礼物</button><div class="hotkey" id="heroHint"></div></div>
+  <div class="hero-actions"><button id="answerBtn" class="primary" disabled hidden>揭晓答案</button><button id="openBtn" class="primary" hidden disabled>下一位</button><div class="hotkey" id="heroHint"></div></div>
  </div>
 </section>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <dialog id="panel" aria-labelledby="panelTitle">
  <div class="dhead"><h2 id="panelTitle"></h2><button id="closePanel" class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
- <nav class="tabbar" aria-label="抽奖设置"><button data-tab="people">参与名单</button><button data-tab="gifts">礼物清单</button><button data-tab="mode">抽奖模式</button></nav>
+ <nav class="tabbar" aria-label="抽奖设置"><button data-tab="people">参与名单</button><button data-tab="mode">抽奖模式</button></nav>
  <div id="body" class="dbody"></div>
  <div class="dfoot"><p id="notice" class="error" role="alert" hidden></p><button id="reset" class="mini warn left">重置进度</button><button id="cancel" class="mini">取消</button><button id="save" class="mini filled">保存设置</button></div>
 </dialog>
@@ -723,7 +674,7 @@ $('full').onclick=async()=>{
 document.addEventListener('fullscreenchange',showFull);
 document.addEventListener('webkitfullscreenchange',showFull);
 
-// 名单和礼物只存在此浏览器中。空名单种子表示公开演示。
+// 名单和进度只存在此浏览器中。空名单种子表示公开演示。
 const embedded = [];
 const embeddedClues = [];
 // 编号谜面独立于现场名单。临时导入的谜面按姓名匹配，随各模式的进度保存。
@@ -766,21 +717,26 @@ function puzzle(r){
 const isLocal = embedded.length>0;
 const dbName='tagsys-gala-2026-'+(isLocal?'host':'public');
 const seedPeople=()=>isLocal ? embedded.slice() : Array.from({length:13},(_,i)=>pad(i+1)+' 号');
-const oldSample=s=>s.people.length===14&&s.people.every((name,i)=>name===pad(i+1)+' 号');
+const oldSample=s=>!s.customRoster&&s.people.length===14&&s.people.every((name,i)=>name===pad(i+1)+' 号');
 const freshPeople=s=>oldSample(s)?seedPeople():s.people;
 async function refreshSample(key){
  const s=await access(key),people=seedPeople();
- if(!oldSample(s)||validate(s)||s.records.some(r=>r.p>=people.length))return;
+ if(!oldSample(s)||validate(s)||reserved(s).some(r=>r.p>=people.length))return;
  try{await persist({...s,people},key)}catch(e){if(e.message!=='stale')throw e}
 }
-const gift=id=>({id,name:'',photo:''});
-const blank=()=>({v:0,people:seedPeople(),gifts:Array.from({length:14},(_,i)=>gift(i+1)),records:[],round:null});
+const blank=()=>({v:0,people:seedPeople(),records:[],round:null});
+// 旧版把待揭晓的人写在历史末尾。按原顺序保留锁定项，揭晓时再逐一计入历史。
+function resumeRound(s){
+ const q=s.round;
+ if(!q?.guessing||q.pending||![1,2].includes(q.count)||s.records.length<q.count)return s;
+ return {...s,records:s.records.slice(0,-q.count),round:{...q,count:1,pending:s.records.slice(-q.count)}};
+}
+const reserved=s=>s.records.concat(s.round?.pending||[]);
 const trimName=s=>s.trim().replace(/\s+/g,' ');
 const splitNames=s=>s.split(/[\n\r,，、;；\t]+/).map(trimName).filter(Boolean);
 const modeName=m=>m==='live'?'正式抽奖':'预览模式';
 const parseID=s=>/^\d+ 号$/.test(s)?s.slice(0,-2):null;
-const giftTitle=g=>g.name||'神秘礼物';
-const maxPeople=100,maxGifts=300;
+const maxPeople=100;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const entropy=new Uint32Array(1);
 function randomInt(n){
@@ -797,17 +753,15 @@ function shuffle(items){
  }
  return result;
 }
-const remainingPeople=s=>s.people.map((_,i)=>i).filter(i=>!s.records.some(r=>r.p===i));
-const remainingGifts=s=>s.gifts.filter(g=>!s.records.some(r=>r.g===g.id));
-const giftFor=(s,r)=>s.gifts.find(g=>g.id===r.g);
+const remainingPeople=s=>s.people.map((_,i)=>i).filter(i=>!reserved(s).some(r=>r.p===i));
+const completed=s=>!!s&&!s.round&&s.records.length===s.people.length;
 function validate(s){
  if(!s.people.length||s.people.length>maxPeople||s.people.some(n=>!n||[...n].length>18))return '请填写 1 至 100 人，每个名字最多 18 个字。';
  if(new Set(s.people).size!==s.people.length)return '名单里有重名，请加上可区分的后缀。';
  if(s.clues?.some(c=>c.lines.length!==2||c.lines.some(line=>!line||[...line].length>12)||c.lines.join('').includes(c.name)))return '请按「姓名｜上句｜下句」填写，每句 1 至 12 字，谜面不含答案。';
- if(!s.gifts.length||s.gifts.length>maxGifts||s.gifts.some((g,i)=>g.id!==i+1||[...g.name].length>32))return '礼物限 1 至 300 份，名称最多 32 个字。';
- if(s.gifts.some(g=>g.photo&&!/^data:image\/(jpeg|webp|png);base64,/.test(g.photo)))return '图片格式有误，请重新选择。';
- if(s.records.some(r=>!s.people[r.p]||!giftFor(s,r))||new Set(s.records.map(r=>r.p)).size!==s.records.length||new Set(s.records.map(r=>r.g)).size!==s.records.length)return '记录与清单不一致，请核对后再操作。';
- if(s.round&&(![1,2].includes(s.round.count)||s.round.count>s.records.length))return '本轮记录不完整，请检查本机数据。';
+ const rows=reserved(s),q=s.round;
+ if(rows.some(r=>!Number.isInteger(r.p)||!s.people[r.p])||new Set(rows.map(r=>r.p)).size!==rows.length)return '记录与名单不一致，请核对后再操作。';
+ if(q&&(![1,2].includes(q.count)||(q.guessing?![1,2].includes(q.pending?.length):q.count>s.records.length)))return '本轮记录不完整，请检查本机数据。';
  return '';
 }
 let db,state,mode='demo',channel,phase='loading',ticket=0;
@@ -833,6 +787,7 @@ function access(key,next){
    let result,fail;
    request.onsuccess=()=>{
      result=request.result||blank();
+     if(key==='demo'||key==='live')result=resumeRound(result);
      if(!next)return;
      if(result.v!==next.v){fail='stale';return}
      const error=validate(next);
@@ -842,7 +797,7 @@ function access(key,next){
      if(key===mode&&phase!=='loading')store.put(key,'resumeMode');
    };
    tx.oncomplete=()=>fail?reject(new Error(fail)):resolve(result);
-   tx.onabort=()=>reject(new Error(tx.error?.name==='QuotaExceededError'?'本机空间不足，请缩减照片或释放空间后重试。':'保存失败，请检查浏览器的本机存储空间。'));
+   tx.onabort=()=>reject(new Error(tx.error?.name==='QuotaExceededError'?'本机空间不足，请释放空间后重试。':'保存失败，请检查浏览器的本机存储空间。'));
  });
 }
 async function persist(next,key=mode){
@@ -906,18 +861,18 @@ function showControls(){
  $('mode').hidden=!lobby&&!paused;
  $('mode').disabled=!lobby;
  $('mode').title=paused?'本轮结束后可切换模式':'切换抽奖模式';
- $('historyBtn').hidden=$('settingsBtn').hidden=!lobby;
- $('historyBtn').disabled=$('settingsBtn').disabled=!lobby;
+ $('historyBtn').hidden=$('historyBtn').disabled=!lobby&&phase!=='finished'&&phase!=='view';
+ $('settingsBtn').hidden=$('settingsBtn').disabled=!lobby;
  $('leaveBtn').disabled=false;
 }
 function setStatus(){
  showControls();
- const count=remainingPeople(state).length,stock=remainingGifts(state).length;
- const ready=phase==='idle',choosing=phase==='choose',enough=stock>=count;
- $('stats').innerHTML=svgIcon('gift')+'<strong>'+(choosing?'请选择一张牌':phase==='mix'?'正在洗牌':count?'神秘礼物':'抽奖完成')+'</strong><i></i><span>待抽 <b>'+count+'</b> 人</span><i></i><span>剩余 <b>'+stock+'</b> 份</span>';
- $('draw').textContent=!count?'查看记录':!enough?'补充礼物':ready?'开始抽奖':choosing?'随机翻牌':'正在洗牌';
+ const total=state.people.length,done=state.records.length,count=total-done;
+ const ready=phase==='idle',choosing=phase==='choose'&&!autoPick;
+ $('stats').innerHTML='<strong>已揭晓 <b>'+done+'</b> / <b>'+total+'</b> 人</strong><i></i><span>待抽 <b>'+count+'</b> 人</span>';
+ $('draw').textContent=!count?(state.ended?'返回结束页':'结束抽奖'):ready?'开始抽奖':choosing?'随机翻牌':'正在洗牌';
  $('draw').disabled=!ready&&!choosing;
- $('hint').innerHTML=!count?'每人一份，所有人都已抽取礼物':!enough?'还差 '+(count-stock)+' 份礼物，补齐后即可开始':choosing?'点选一张牌，或按 '+sleepKey+' 随机翻牌':ready?'按 '+sleepKey+' 一键随机翻牌':'静候幸运时刻';
+ $('hint').innerHTML=!count?'可在「记录」中查看揭晓顺序':ready||choosing?'点选一张牌，或按 '+sleepKey+' 随机翻牌':'静候幸运时刻';
 
 }
 function cardArt(index){
@@ -947,6 +902,7 @@ function stopPlayback(){
  for(const node of [$('stage'),$('focus')])node.getAnimations({subtree:true}).forEach(a=>a.cancel());
 }
 function clearScene(){
+ $('closing').hidden=true;
  $('focus').hidden=true;$('focus').classList.remove('arrival');
  $('stage').classList.remove('depart');$('stage').inert=false;
  $('answerBtn').hidden=$('answerBtn').disabled=$('openBtn').hidden=$('openBtn').disabled=true;
@@ -957,9 +913,9 @@ function clearScene(){
 }
 function pausedLobby(){
  phase='paused';showControls();
- const step=state.round.guessing?'猜谜':state.round.shown?'礼物揭晓':'拆礼物';
+ const step=state.round.guessing?'猜谜':'姓名揭晓';
  $('pauseMark').hidden=false;
- $('pauseNote').textContent='人选与礼物已锁定';
+ $('pauseNote').textContent=state.round.guessing?'本轮人选已锁定':'本轮已揭晓，结果已保存';
  $('draw').textContent='继续本轮';$('draw').disabled=false;
  $('hint').textContent='继续后回到「'+step+'」';
 }
@@ -974,6 +930,12 @@ function standby(warning=''){
  $('resumeBtn').disabled=false;
  if(inFull())leaveFull();
 }
+function closing(){
+ phase='finished';showControls();
+ $('stage').hidden=true;$('stage').inert=true;
+ $('closing').hidden=false;
+ if(!reduce.matches)$('closing').animate([{opacity:0},{opacity:1}],{duration:440});
+}
 function render(arrive=false,view=state.view){
  stopPlayback();clearScene();
  const t=ticket;
@@ -985,18 +947,15 @@ function render(arrive=false,view=state.view){
  if(state.round&&view==='hall')return pausedLobby();
  if(state.round){$('draw').disabled=true;present(t);return}
  const pool=remainingPeople(state);
+ if(!pool.length&&state.ended&&view!=='hall')return closing();
  $('empty').hidden=!!pool.length;
- $('finishNote').textContent='共 '+state.records.length+' 人领取，剩余 '+remainingGifts(state).length+' 份礼物';
+ $('finishNote').textContent='共 '+state.records.length+' 人已揭晓';
  for(const [i,id] of pool.entries()){
-   const card=el('button','card');card.type='button';card.disabled=true;
+   const card=el('button','card');card.type='button';
    card.innerHTML='<span class="deck"><span class="face front">'+cardArt(i)+'<span class="figure"></span></span><span class="face back">'+frame('wave')+'</span></span>';
-   const name=state.people[id],num=parseID(name),figure=one('.figure',card);
-   figure.textContent=num||name;
-   if(!num){
-     figure.classList.add('named');
-     figure.style.setProperty('--size','calc(var(--cw) * '+Math.min(.325,.775/Math.min(6,[...name].length))+')');
-   }
-   card.setAttribute('aria-label',name);card.onclick=()=>lock(i);
+   one('.figure',card).textContent=pad(i+1);
+   card.setAttribute('aria-label','翻开第 '+(i+1)+' 张牌');
+   card.onclick=e=>{if(e.detail>1)return;if(phase==='idle')start(true,i);else if(!autoPick)lock(i)};
    cards.append(card);
    if(arrive&&!reduce.matches)card.animate([{opacity:0,transform:'translateY(16%) rotateY(-24deg) scale(.88)'},{opacity:1,transform:'none'}],{duration:520,delay:52*i,easing:'cubic-bezier(.18,.68,.25,1)',fill:'backwards'});
  }
@@ -1007,10 +966,9 @@ function animation(target,frames,options){
  if(reduce.matches||document.hidden)return Promise.resolve();
  return target.animate(frames,options).finished.catch(()=>{});
 }
-async function start(fast=false){
+async function start(fast=false,slot){
  if(navigating||phase!=='idle'||$('panel').open||!state||state.round)return;
- if(!remainingPeople(state).length)return panel('history');
- if(remainingGifts(state).length<remainingPeople(state).length)return panel('gifts');
+ if(!remainingPeople(state).length)return fast?undefined:proceed();
  $('toast').hidden=true;activateSound();
  const t=++ticket,pile=$('cards'),cards=[...pile.children];
  phase='mix';autoPick=fast;setStatus();
@@ -1038,9 +996,9 @@ async function start(fast=false){
  if(t!==ticket)return;
  pile.classList.remove('busy');phase='choose';setStatus();
  cards.forEach((card,i)=>{
-   card.style.zIndex='';card.disabled=false;card.setAttribute('aria-label','翻开第 '+(i+1)+' 张牌');
+   card.style.zIndex='';card.disabled=autoPick;card.setAttribute('aria-label','翻开第 '+(i+1)+' 张牌');
  });
- const landing=randomInt(cards.length);
+ const landing=slot??randomInt(cards.length);
  if(!reduce.matches){
    const beats=fast?[80,100,135,190,250]:[92,105,124,148,182,226,283,368,480];
    let next=(landing+cards.length-(beats.length-1)%cards.length)%cards.length;
@@ -1059,23 +1017,17 @@ async function start(fast=false){
 }
 async function lock(index){
  if(navigating||phase!=='choose'||state.round||$('panel').open||$('confirmBox').open)return;
- const available=remainingGifts(state);
- if(!order.length||available.length<order.length)return render();
+ if(!order.length||!Number.isInteger(order[index]))return;
  const t=++ticket;
  phase='locking';activateSound();
  const deck=[...$('cards').children];
- const positions=order.length===2?[index,1-index]:[index];
- const sources=positions.map(i=>deck[i]);
+ const sources=[deck[index]];
  // 固定悬停时的实际高度，按压和存档并行。先锁归属，动画绝不产生抽取结果。
  const offsets=sources.map(card=>getComputedStyle(card).translate);
  sources.forEach((card,i)=>{card.style.translate=offsets[i];card.classList.add('picked')});
  for(const card of deck){card.disabled=true;card.classList.remove('beat')}
  $('draw').disabled=$('historyBtn').disabled=true;
- const gifts=shuffle(available);
- const chosen=positions.map((k,i)=>({p:order[k],g:gifts[i].id}));
- // 压轴时按原来的左右位置保存，刷新后两人仍各在原位。
- if(positions.length===2&&index===1){sources.reverse();chosen.reverse()}
- const next={...state,records:state.records.concat(chosen),round:{count:chosen.length,guessing:true,shown:false}};
+ const next={...state,round:{guessing:true,count:1,pending:[{p:order[index]}]}};
  const press=sources.map(card=>animation(card,[{transform:'scale(1)'},{transform:'scale(.932)'}],{duration:82,easing:'ease-out',fill:'forwards'}));
  heartbeat(.78);
  try{
@@ -1083,35 +1035,17 @@ async function lock(index){
    if(t===ticket)await present(t,sources);
  }catch(e){if(t===ticket)await recover(e)}
 }
-const boxArt='<svg class="parcel" viewBox="0 0 240 240" aria-hidden="true"><use href="#boxBase"/><g class="lid"><use href="#boxLid"/></g><g class="magic"><ellipse cx="122" cy="103" rx="115" ry="44" fill="url(#fire)"/><use href="#star" transform="translate(120 92) scale(2.1)" color="#fff"/><use href="#star" transform="translate(67 98)" color="#fff"/><use href="#star" transform="translate(163 82) scale(1.2)" color="#fff"/><use href="#star" transform="translate(205 52) scale(.75)" color="#aeceff"/><use href="#star" transform="translate(32 57) scale(1.1)" color="#d0e6ff"/></g></svg>';
 function setHeading(text){
  one('span',$('headline')).textContent=text;
 }
-function displayGift(card,r){
- const g=giftFor(state,r),detail=one('.detail',card);
- if(g.photo){
-   const img=el('img');img.alt=giftTitle(g);img.src=g.photo;
-   one('.package',card).replaceChildren(img);
- }
- const name=el('strong','',giftTitle(g)),len=[...giftTitle(g)].length;
- if(len>7)name.style.fontSize='calc(var(--w)*'+Math.min(.082,1.47/Math.min(22,len))+')';
- if(len>22)name.style.fontSize='calc(var(--w)*.057)';
- detail.replaceChildren(el('small','',pad(g.id)+' 号礼物'),name);
- card.classList.remove('opening');card.classList.add('shown');
-}
 function finishReveal(){
- const duo=state.round.count===2,guess=!!state.round.guessing;
- phase=guess?'guess':state.round.shown?'view':'sealed';
+ const guess=!!state.round.guessing;
+ phase=guess?'guess':'view';showControls();
  $('answerBtn').hidden=$('answerBtn').disabled=!guess;
  $('openBtn').hidden=$('openBtn').disabled=guess;
- if(guess){
-   setHeading(duo?'压轴双人猜谜':'猜猜我是谁');
-   $('heroHint').textContent=duo?'猜好后点击，同时揭晓两位伙伴':'猜好后点击揭晓';
-   return;
- }
- setHeading(phase==='view'?'恭喜获奖':duo?'压轴双人揭晓':'幸运时刻');
- $('openBtn').textContent=phase==='view'?(remainingPeople(state).length?'继续抽奖':'查看记录'):duo?'一起拆开礼物':'拆开礼物';
- $('heroHint').innerHTML=phase==='view'?'按 '+sleepKey+' 继续':duo?'两份礼物将同时揭晓':'请本人点击，或按 '+sleepKey+' 拆开';
+ setHeading(guess?'猜猜我是谁':'恭喜'+(state.round.count===2?'两位':'你'));
+ $('heroHint').textContent=guess?'猜好后点击揭晓':'已揭晓 '+state.records.length+' / '+state.people.length+' 人';
+ $('openBtn').textContent=state.records.length===state.people.length?'结束抽奖':'下一位';
 }
 // 按下的牌背直接移入舞台，用原牌与落点的中心差还原首帧。
 function takeOff(card,from,to){
@@ -1172,21 +1106,21 @@ function showPuzzle(card,r){
 function showName(card,r){
  const award=one('.award',card);
  one('.enigma',award)?.remove();
- const person=el('div','person foil'),box=el('div','package');
- box.innerHTML=boxArt;
- award.append(person,box,el('div','detail','专属神秘礼物'));
+ const person=el('div','person foil'),frame=el('div','winner');
  const name=state.people[r.p],n=[...name].length;
  person.textContent=name;
  if(parseID(name))person.classList.add('num');
- else if(n>4)person.style.fontSize='calc(var(--w)*'+Math.min(.134,.76/Math.min(9,n))+')';
- if(state.round.shown)displayGift(card,r);
+ else if(n>3)person.style.fontSize='calc(var(--w)*'+Math.min(.20,.78/Math.min(9,n))+')';
+ frame.innerHTML=crescent;
+ frame.append(person,el('div','kind','幸运时刻'));award.append(frame);
 }
 async function answer(){
  if(navigating||phase!=='guess'||!state.round?.guessing)return;
  const t=++ticket,cards=all('.medal',$('awards'));
  phase='answering';$('answerBtn').disabled=true;activateSound();
  try{
-   await persist({...state,round:{...state.round,guessing:false}});
+   const [selected,...pending]=state.round.pending;
+   await persist({...state,records:state.records.concat(selected),round:{count:1,guessing:false,pending}});
    if(t!==ticket)return;
    const records=state.records.slice(-state.round.count);
    $('awards').classList.add('answering');tone(392,.35,.046);
@@ -1206,7 +1140,7 @@ async function answer(){
    if(reduce.matches)await briefFade();
    if(t!==ticket)return;
    $('awards').classList.remove('answering');
-   finishReveal();
+   finishReveal();celebrate();chord();
  }catch(e){if(t===ticket)await recover(e)}
 }
 function briefFade(){
@@ -1215,7 +1149,7 @@ function briefFade(){
 }
 async function present(t,sources){
  phase='presenting';showControls();
- const records=state.records.slice(-state.round.count),duo=records.length===2;
+ const records=state.round.guessing?[state.round.pending[0]]:state.records.slice(-state.round.count),duo=records.length===2;
  const fly=sources&&!reduce.matches&&!document.hidden;
  const rects=fly&&sources.map(card=>card.getBoundingClientRect());
  const focus=$('focus'),holder=$('awards');
@@ -1224,7 +1158,7 @@ async function present(t,sources){
  focus.hidden=false;focus.scrollTop=0;
  $('reveal').classList.toggle('duo',duo);
  const guessing=!!state.round.guessing;
- setHeading(guessing?(duo?'压轴双人猜谜':'猜猜我是谁'):(duo?'压轴双人揭晓':'幸运时刻'));
+ setHeading(guessing?'猜猜我是谁':duo?'恭喜两位':'恭喜你');
  $('openBtn').disabled=$('answerBtn').disabled=true;
  $('answerBtn').hidden=!guessing;$('openBtn').hidden=guessing;
  $('heroHint').textContent='';
@@ -1270,36 +1204,18 @@ async function present(t,sources){
  focus.classList.remove('arrival');
  finishReveal();
 }
-async function unwrap(){
- if(phase!=='sealed'||!state.round||state.round.guessing||state.round.shown)return;
- phase='opening';$('openBtn').disabled=true;activateSound();
- const t=++ticket;
- try{
-   await persist({...state,round:{...state.round,shown:true}});
-   if(ticket!==t)return;
-   $('openBtn').textContent='正在拆开';$('heroHint').textContent='';
-   const cards=all('.medal',$('awards'));
-   cards.forEach(card=>card.classList.add('opening'));
-   tone(294,.28,.06);tone(392,.25,.045,.21);tone(587,.55,.045,.42);
-   await wait(1150);
-   if(t!==ticket)return;
-   const records=state.records.slice(-state.round.count);
-   cards.forEach((card,i)=>displayGift(card,records[i]));
-   celebrate();chord();
-   if(reduce.matches)await briefFade();
-   if(t===ticket)finishReveal();
- }catch(e){if(t===ticket)await recover(e)}
-}
 async function proceed(){
- if(phase!=='view')return;
+ if(navigating||$('panel').open||$('confirmBox').open||(phase!=='view'&&!(phase==='idle'&&completed(state))))return;
  const t=++ticket;
- phase='continuing';$('openBtn').disabled=true;
+ phase='continuing';$('openBtn').disabled=$('draw').disabled=true;
  try{
-   await persist({...state,round:null});
-   if(t!==ticket)return;
-   render();
-   if(!remainingPeople(state).length)panel('history');
-   else $('draw').focus({preventScroll:true});
+   const pending=state.round?.pending||[];
+   const next={...state,round:null,ended:state.records.length===state.people.length};
+   delete next.view;
+   // 兼容旧版已锁定的第二位，保留原人选并等待主持人继续。
+   if(pending.length){next.round={guessing:true,count:1,pending};next.view='hall'}
+   await persist(next);
+   if(t===ticket)render();
  }catch(e){if(t===ticket)await recover(e)}
 }
 // 返回只收起本轮。退出另存待机状态，绝不清空游戏数据。
@@ -1325,7 +1241,7 @@ async function navigate(action){
  if(resuming&&before!=='standby'&&before!=='paused')return;
  if(!resuming&&(before==='standby'||(!leaving&&$('backBtn').hidden)))return;
  navigating=true;
- // 暂停必须先切断旧回调，再等待可能正在写入的人选、答案或礼物。
+ // 暂停必须先切断旧回调，再等待可能正在写入的人选或答案。
  const written=pendingWrite?pendingWrite.then(()=>true,()=>false):true;
  stopPlayback();phase='navigating';
  try{
@@ -1346,7 +1262,7 @@ async function navigate(action){
      if(!saved)toast('刚才的操作未能保存，已恢复本机的最新记录。');
      return;
    }
-   const view=leaving?'away':resuming||!state.round?null:'hall';
+   const view=leaving?'away':resuming||(!state.round&&before!=='finished')?null:'hall';
    if(view!==(state.view||null)){
      const next={...state};
      if(view)next.view=view;
@@ -1387,14 +1303,13 @@ function primary(fast){
  if(phase==='offline')location.reload();
  else if(phase==='paused')navigate('resume');
  else if(phase==='idle')start(fast);
- else if(phase==='choose')lock(randomInt(order.length));
- else if(phase==='sealed')unwrap();
- else if(phase==='view')proceed();
+ else if(phase==='choose'&&!autoPick)lock(randomInt(order.length));
+ else if(!fast&&phase==='view')proceed();
 }
 $('draw').onclick=e=>{if(e.detail<=1)primary(false)};
 // 猜谜没有计时器。只有明确激活揭晓按钮才展示答案，空格不跨过这一关。
-$('answerBtn').onclick=e=>{if(e.detail<=1)answer()};
-$('openBtn').onclick=e=>{if(e.detail<=1)primary(false)};
+$('answerBtn').onclick=e=>{if(e.detail===1)answer()};
+$('openBtn').onclick=e=>{if(e.detail===1)proceed()};
 function escapedFull(){
  return inFull()||wasFull||performance.now()-leftFullAt<240;
 }
@@ -1415,7 +1330,7 @@ window.addEventListener('keydown',e=>{
  if(!e.repeat)primary(true);
 });
 window.addEventListener('keyup',e=>{if(e.key==='Escape'&&!inFull())leftFullAt=-1000});
-// 设置只编辑草稿。切换模式、重置和缩减清单需要再次确认。
+// 设置只编辑草稿。切换模式和重置需要再次确认。
 let tab='',draft,rawNames='',dirty=false,working=false;
 const body=$('body');
 function busy(flag){
@@ -1425,11 +1340,11 @@ function busy(flag){
 }
 function changed(){dirty=true;notify()}
 function summary(s){
- return s.people.length+' 人，'+s.gifts.length+' 份礼物，已抽 '+s.records.length+' 人';
+ return '共 '+s.people.length+' 人，已揭晓 '+s.records.length+' 人';
 }
 function panel(which){
  $('toast').hidden=true;
- if(phase!=='idle'||state.round||navigating||$('panel').open||$('confirmBox').open)return;
+ if((phase!=='idle'&&!(which==='history'&&['view','finished'].includes(phase)))||navigating||$('panel').open||$('confirmBox').open)return;
  draft=copy(state);rawNames=rosterText(draft);dirty=false;
  $('panel').showModal();paintTab(which);
 }
@@ -1440,43 +1355,33 @@ function paintTab(which){
  one('.tabbar').hidden=history;
  all('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
  $('cancel').hidden=history;
- $('reset').hidden=!draft.records.length;
- $('save').textContent=history?'返回大厅':tab==='mode'?'切换模式':'保存设置';
+ $('reset').hidden=phase!=='idle'||!draft.records.length;
+ $('save').textContent=history?'关闭':tab==='mode'?'切换模式':'保存设置';
  if(history)paintHistory();
  if(tab==='people')paintNames();
- if(tab==='gifts')paintGifts();
  if(tab==='mode')paintMode();
  body.scrollTop=0;
 }
 all('[data-tab]').forEach(b=>b.onclick=()=>{
  if(b.dataset.tab===tab)return;
- if(tab==='gifts'&&positive($('total'))!==draft.gifts.length)return notify('请先点“生成编号”，或恢复原总数再切换。');
- if(tab==='gifts'&&($('product').value.trim()||$('batchFile').files.length))return notify('同款礼物尚未填入清单，请先点“填入清单”。');
  paintTab(b.dataset.tab);
 });
 function paintHistory(){
- const remaining=remainingGifts(draft).length;
- body.append(el('p','desc','共 '+draft.people.length+' 人，已抽 '+draft.records.length+' 人，剩余 '+remaining+' 份礼物。'));
- if(!draft.records.length){
-   body.append(el('p','em','尚未开奖，翻牌拆礼物后会在这里留下记录。'));return;
- }
+ body.append(el('p','desc',summary(draft)));
+ if(!draft.records.length){body.append(el('p','em','点击「揭晓答案」后，结果将按顺序保存在这里。'));return}
  const list=el('ol');list.id='past';
- draft.records.forEach((r,i)=>{
-   const row=el('li','listrow'),g=giftFor(draft,r);
-   row.append(el('small','',pad(i+1)),el('strong','',draft.people[r.p]));
-   if(g.photo){
-     const pic=el('img','pic');pic.src=g.photo;pic.alt=giftTitle(g);row.append(pic);
-   }
-   row.append(el('span','fill',pad(g.id)+' 号 · '+giftTitle(g)));
-   list.append(row);
+ const rows=draft.records.map((r,i)=>{
+   const row=el('li','listrow'),name=draft.people[r.p];
+   row.append(el('small','numtag',pad(i+1)),el('strong','',name));list.append(row);
+   return pad(i+1)+'　'+name;
  });
- body.append(list);
- if(remaining){
-   const details=el('details'),left=el('p','desc');
-   left.textContent=remainingGifts(draft).map(g=>pad(g.id)+' 号 '+giftTitle(g)).join('、');
-   details.append(el('summary','','查看未抽出的 '+remaining+' 份礼物'),left);body.append(details);
- }
- body.append(el('p','desc','记录保存在当前浏览器。可在礼物清单中按编号补充实物，原归属会保留。'));
+ const download=el('button','mini','导出记录');
+ download.onclick=()=>{
+   const a=el('a'),data=new Blob(['\ufeff序号　姓名\r\n'+rows.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'});
+   a.href=URL.createObjectURL(data);a.download='TagSys 2026 年会-'+modeName(mode)+'记录.txt';a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ body.append(list,el('p','desc','记录保存在当前浏览器。'),download);
 }
 function paintNames(){
  const drawn=draft.records.length>0;
@@ -1502,12 +1407,12 @@ function paintNames(){
      $('peopleCount').textContent='参与者共 '+draft.people.length+' 人'+(paired?' · 配套谜面 '+paired+' 道':'');
    }
    refresh();
-   input.oninput=()=>{changed();refresh()};
-   $('restore').onclick=()=>{input.value=seedPeople().join('\n');input.oninput()};
+   input.oninput=()=>{draft.customRoster=true;changed();refresh()};
+   $('restore').onclick=()=>{input.value=seedPeople().join('\n');draft.customRoster=false;changed();refresh()};
    $('import').onclick=()=>$('importFile').click();
    $('importFile').onchange=e=>readList(e.target.files[0]);
  }
- body.append(el('p','desc','名单、礼物照片和进度只保存在本机当前浏览器。请在同一浏览器完成全程，避免使用无痕窗口或清除站点数据。'));
+ body.append(el('p','desc','名单和进度只保存在本机当前浏览器。请在同一浏览器完成全程，避免使用无痕窗口或清除站点数据。'));
 }
 async function readList(file){
  if(!file||working)return;
@@ -1517,7 +1422,7 @@ async function readList(file){
  try{
    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
    if(text.includes('\0')||!splitNames(text).length)throw new Error();
-   rawNames=text;changed();paintTab('people');
+   rawNames=text;draft.customRoster=true;changed();paintTab('people');
    notify('已读入 '+draft.people.length+' 人，请核对后保存。');
  }catch{notify('无法读取名单，请使用通用编码的纯文本文件，或直接粘贴名单。')}
  finally{busy(false)}
@@ -1534,130 +1439,31 @@ document.addEventListener('drop',e=>{
  if(phase!=='idle'||working||$('confirmBox').open)return;
  const file=e.dataTransfer.files[0];
  if(!/\.txt$/i.test(file.name)){
-   const hint='请拖入纯文本名单。礼物照片可在礼物清单中添加。';
+   const hint='请拖入纯文本名单。';
    return $('panel').open?notify(hint):toast(hint);
  }
  if(!$('panel').open)panel('people');
  if(tab==='history')return notify('请在参与名单中导入。');
  readList(file);
 });
-async function compress(file){
- if(!file)return '';
- if(file.size>15*1024*1024)throw new Error('单张照片请控制在 15 兆字节以内。');
- if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error('请选择常用的照片格式，如 JPG、PNG 或 WebP。');
- const url=URL.createObjectURL(file),img=new Image();
- try{
-   img.src=url;await img.decode();
-   if(!img.naturalWidth||!img.naturalHeight)throw new Error();
-   const ratio=Math.min(1,760/Math.max(img.naturalWidth,img.naturalHeight));
-   const canvas=document.createElement('canvas');
-   canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
-   const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);
-   const result=canvas.toDataURL('image/jpeg',.84);
-   if(result.length<40||result.length>1250000)throw new Error();
-   return result;
- }catch{throw new Error('照片无法读取或压缩，请换一张较小的普通照片。')}
- finally{URL.revokeObjectURL(url)}
-}
-const positive=input=>Number.isSafeInteger(input.valueAsNumber)&&input.valueAsNumber>0?input.valueAsNumber:0;
-function paintGifts(){
- body.innerHTML='<div class="hrow"><label for="total">礼物总数</label><input id="total" type="number" min="1" max="300" step="1"><span>份</span><button class="mini" id="make">生成编号</button></div>'+
- '<p class="desc" id="stockNote"></p><details id="batch"><summary>批量填写同款礼物</summary>'+
- '<fieldset><legend>按连续编号填写</legend><div class="hrow"><label for="from">从</label><input type="number" min="1" id="from" value="1">号起<label for="qty">共</label><input id="qty" type="number" min="1" value="1">份</div>'+
- '<input id="product" aria-label="同款实物名称" maxlength="32" placeholder="同款实物名称"><div class="hrow"><button class="mini" id="batchPic">选择同款照片</button><input id="batchFile" hidden type="file" accept="image/jpeg,image/png,image/webp"><button class="mini filled" id="apply">填入清单</button></div></fieldset></details>'+
- '<p class="desc">每一份都有独立编号。实物名称和照片可留空，抽出后也可按编号补录。照片会在本机压缩保存。</p><ol id="giftList"></ol>';
- const total=$('total'),list=$('giftList');
- total.value=draft.gifts.length;
- function makeRows(){
-   list.replaceChildren();
-   const count=draft.gifts.length,people=draft.people.length;
-   $('stockNote').className=count<people?'desc error':'desc em';
-   $('stockNote').textContent='已有 '+count+' 份，参与者 '+people+' 人。'+(count<people?'还差 '+(people-count)+' 份，补齐后才能抽奖。':count>people?'每人只抽一次，多出的 '+(count-people)+' 份将保留。':'每人一份，先翻姓名，再拆礼物。');
-   draft.gifts.forEach(g=>{
-     const row=el('li','listrow'),tag=el('span','numtag',pad(g.id)+' 号'),field=el('input','fill');
-     if(draft.records.some(r=>r.g===g.id))tag.append(el('small','','已抽'));
-     field.maxLength=32;field.value=g.name;field.placeholder='神秘礼物';field.setAttribute('aria-label',pad(g.id)+' 号实物名称');
-     field.oninput=()=>{g.name=trimName(field.value);changed()};
-     const file=el('input'),pick=el('button','mini',g.photo?'更换':'加照片');
-     file.type='file';file.hidden=true;file.accept='image/jpeg,image/png,image/webp';
-     pick.onclick=()=>file.click();
-     file.onchange=async()=>{
-       if(!file.files[0])return;
-       busy(true);
-       try{g.photo=await compress(file.files[0]);changed();makeRows()}
-       catch(e){notify(e.message)}
-       finally{busy(false)}
-     };
-     row.append(tag,field);
-     if(g.photo){
-       const image=el('img','pic');image.src=g.photo;image.alt=giftTitle(g);row.append(image);
-       const clear=el('button','mini','移除');clear.title='移除照片';
-       clear.onclick=()=>{g.photo='';changed();makeRows()};
-       row.append(clear);
-     }
-     row.append(file,pick);list.append(row);
-   });
- }
- makeRows();
- $('make').onclick=async()=>{
-   const n=positive(total);
-   if(!n||n>maxGifts)return notify('请输入 1 至 300 之间的整数。');
-   const old=draft.gifts.length;
-   if(n<old){
-     if(draft.records.some(r=>r.g>n))return notify('不能移除已经抽出的礼物编号。');
-     if(!await confirmAction('缩减礼物清单','将移除 '+pad(n+1)+' 至 '+pad(old)+' 号及对应资料。确定继续吗？','缩减清单'))return;
-     draft.gifts.length=n;
-   }
-   for(let i=old;i<n;i++)draft.gifts.push(gift(i+1));
-   changed();makeRows();
- };
- total.oninput=()=>{changed();notify('点“生成编号”更新清单，再保存设置。')};
- let batchPhoto='';
- $('batchPic').onclick=()=>$('batchFile').click();
- $('batchFile').onchange=async e=>{
-   const f=e.target.files[0];if(!f)return;
-   busy(true);
-   try{batchPhoto=await compress(f);$('batchPic').textContent='已选照片，点击更换';notify()}
-   catch(e){notify(e.message)}
-   finally{busy(false)}
- };
- $('apply').onclick=async()=>{
-   const from=positive($('from')),qty=positive($('qty')),name=trimName($('product').value),end=from+qty-1;
-   if(!from||!qty||end>draft.gifts.length)return notify('请检查起始编号和份数，范围不能超出礼物清单。');
-   if(!name&&!batchPhoto)return notify('请先填写实物名称或选择照片。');
-   const targets=draft.gifts.slice(from-1,end);
-   if(targets.some(g=>g.name||g.photo||draft.records.some(r=>r.g===g.id))&&!await confirmAction('更新礼物详情','将更新 '+pad(from)+' 至 '+pad(end)+' 号的已填项目，原归属会保留。','更新详情'))return;
-   for(const g of targets){if(name)g.name=name;if(batchPhoto)g.photo=batchPhoto}
-   changed();makeRows();$('product').value='';$('batchPic').textContent='选择同款照片';batchPhoto='';$('batchFile').value='';$('batch').open=false;
-   $('from').value=Math.min(end+1,draft.gifts.length);
- };
-}
 function paintMode(){
  const live=mode==='live';
- body.append(el('h3','em','当前为'+modeName(mode)),el('p','desc',summary(draft)+'。预览与正式抽奖的名单、礼物和进度分别保存。切换时会恢复相应记录。'));
- body.insertAdjacentHTML('beforeend','<fieldset><legend>切换至'+modeName(live?'demo':'live')+'</legend><div id="otherSummary">正在读取进度…</div><label id="carryLabel" class="hrow" hidden><input type="checkbox" id="carry">沿用当前名单和礼物清单，不带入抽奖记录</label></fieldset>');
- body.append(el('p','desc','先预览流程，现场再切到正式抽奖。每人只抽一次，最后两人一起拆礼物。'));
+ body.append(el('h3','em','当前为'+modeName(mode)),el('p','desc',summary(draft)+'。预览与正式抽奖的名单和进度分别保存。切换时会恢复相应记录。'));
+ body.insertAdjacentHTML('beforeend','<fieldset><legend>切换至'+modeName(live?'demo':'live')+'</legend><div id="otherSummary">正在读取进度…</div><label id="carryLabel" class="hrow" hidden><input type="checkbox" id="carry">沿用当前名单和谜面，不带入抽奖记录</label></fieldset>');
+ body.append(el('p','desc','先预览流程，现场再切到正式抽奖。每人一次，点击「揭晓答案」后记录姓名。'));
  const field=$('otherSummary');
  access(live?'demo':'live').then(other=>{
    if(field!==$('otherSummary'))return;
    field.textContent=summary(other);
-   $('carryLabel').hidden=!!other.records.length;
-   $('carry').checked=!live&&!other.v&&!other.records.length;
+   $('carryLabel').hidden=!!other.records.length||!!other.round;
+   $('carry').checked=!live&&!other.v&&!other.records.length&&!other.round;
    $('carry').dataset.version=other.v;
  }).catch(()=>notify(dbError));
-}
-function validateDraft(){
- const msg=validate(draft);
- if(msg)return msg;
- if(tab==='gifts'&&positive($('total'))!==draft.gifts.length)return '礼物总数已更改，请先点“生成编号”。';
- if(tab==='gifts'&&($('product').value.trim()||$('batchFile').files.length))return '同款礼物待处理，请点“填入清单”或清空批量输入。';
- if(draft.gifts.reduce((n,g)=>n+g.photo.length,0)>30000000)return '照片总量较大，请移除部分照片或选择更小的照片后再保存。';
- return '';
 }
 async function save(){
  if(working)return;
  if(tab==='history'){closePanel();return}
- const issue=validateDraft();if(issue)return notify(issue);
+ const issue=validate(draft);if(issue)return notify(issue);
  busy(true);
  try{
    const switching=tab==='mode',target=mode==='live'?'demo':'live';
@@ -1667,17 +1473,17 @@ async function save(){
      if(!Number.isInteger(Number($('carry').dataset.version))||Number($('carry').dataset.version)!==other.v){
        paintModeAgain();return;
      }
-     carry=$('carry').checked&&!other.records.length;
+     carry=$('carry').checked&&!other.records.length&&!other.round;
      if(!await confirmAction('切换至'+modeName(target)+'？',
-       (dirty?'当前设置将一并保存。\n':'')+(carry?'将用当前名单和礼物覆盖目标模式的清单，进度从零开始。':'将恢复该模式保存的清单和进度。')+
-       (target==='live'?'\n正式抽奖会保留每次结果，请先核对名单和礼物。':''),'确认切换'))return;
+       (dirty?'当前设置将一并保存。\n':'')+(carry?'将用当前名单及谜面覆盖目标模式的名单，进度从零开始。':'将恢复该模式保存的清单和进度。')+
+       (target==='live'?'\n正式抽奖会保留每次结果，请先核对名单。':''),'确认切换'))return;
    }
    if(dirty){
      if(state.records.length&&state.people.some((n,i)=>draft.people[i]!==n)&&!await confirmAction('确认更正姓名','此操作会同步更正记录中的姓名，请确保每个人仍在原来的位置。','保存更正'))return;
      await persist(draft);dirty=false;draft=copy(state);
    }
    if(switching){
-     if(carry)other=await persist({...other,people:freshPeople(state),clues:state.clues,gifts:state.gifts},target);
+     if(carry)other=await persist({...other,people:freshPeople(state),clues:state.clues,customRoster:state.customRoster},target);
      mode=target;state=other;storeMode();
    }
    $('panel').close();render();
@@ -1697,10 +1503,10 @@ $('cancel').onclick=$('closePanel').onclick=closePanel;
 $('save').onclick=save;
 $('reset').onclick=async()=>{
  if(working||phase!=='idle')return;
- if(!await confirmAction('重置'+modeName(mode)+'进度？','将清空此模式的 '+state.records.length+' 条抽奖记录，所有人和礼物重新入池。'+(oldSample(state)?'重置后恢复默认编号，礼物详情保留。':'已保存的名单及礼物详情保留，')+'未保存的修改会放弃。\n此操作无法撤销。','确认重置'))return;
+ if(!await confirmAction('重置'+modeName(mode)+'进度？','将清空此模式的 '+state.records.length+' 条抽奖记录，所有人重新入池。'+(oldSample(state)?'重置后恢复默认编号。':'已保存的名单和谜面保留，')+'未保存的修改会放弃。\n此操作无法撤销。','确认重置'))return;
  busy(true);
  try{
-   await persist({...state,people:freshPeople(state),records:[],round:null});
+   await persist({...state,people:freshPeople(state),records:[],round:null,ended:false});
    $('panel').close();render(true);toast('已重置'+modeName(mode)+'进度');
  }catch(e){await recover(e)}
  finally{busy(false)}
@@ -1719,7 +1525,7 @@ reduce.addEventListener?.('change',resize);
 if(window.ResizeObserver)new ResizeObserver(layout).observe($('floor'));
 async function boot(){
  one('.pauseCards').innerHTML=('<i>'+frame('wave')+'</i>').repeat(3);
- $('standbyMoon').innerHTML=crescent;
+ $('standbyMoon').innerHTML=$('closeMoon').innerHTML=crescent;
  scenery();
  try{
    await connect();
