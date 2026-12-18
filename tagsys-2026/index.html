@@ -132,6 +132,7 @@ kbd{font:inherit;letter-spacing:.06em;border:1px solid #8ca4ca51;border-bottom-w
 #closing h2 b{font-weight:500;letter-spacing:.14em;text-indent:.14em}
 #closing h2 span{display:grid;place-items:center;width:1.62em;height:1.62em;font-family:serif;font-size:.92em;color:#daeaff;text-shadow:0 0 .38em #9ccaff88}
 #closing p{font:400 min(3.1vh,2.8vw)/1.5 var(--display);letter-spacing:.3em;text-indent:.3em;margin-top:1.6vh;color:#c7defd}
+#restartBtn{margin-top:5.6vh;min-width:11.7em}
 #closeMoon{width:min(24vw,24vh);height:16.5vh;margin-bottom:3vh}
 #closeMoon svg{width:100%;height:100%;filter:drop-shadow(0 0 20px #91beff86)}
 .hero-actions{flex-direction:column;min-height:10vh;transition:opacity .22s}
@@ -393,6 +394,7 @@ details{padding:4px 0}
  <div id="closeMoon" aria-hidden="true"></div>
  <h2><span aria-hidden="true">✦</span><b class="foil">抽奖圆满结束</b><span aria-hidden="true">✦</span></h2>
  <p>感谢每一位的参与</p>
+ <button type="button" class="primary" id="restartBtn">重新抽奖</button>
 </section>
 <section id="standby" aria-labelledby="standbyTitle" hidden>
  <div id="standbyMoon" aria-hidden="true"></div>
@@ -1325,7 +1327,7 @@ window.addEventListener('keydown',e=>{
    return;
  }
  if(e.code!=='Space'||e.ctrlKey||e.metaKey||e.altKey||$('panel').open||$('confirmBox').open)return;
- if(e.target.closest?.('.topbar,#standby'))return;
+ if(e.target.closest?.('.topbar,#standby,#restartBtn'))return;
  e.preventDefault();
  if(!e.repeat)primary(true);
 });
@@ -1501,16 +1503,54 @@ function closePanel(){
 $('panel').oncancel=e=>{e.preventDefault();if(!escapedFull())closePanel()};
 $('cancel').onclick=$('closePanel').onclick=closePanel;
 $('save').onclick=save;
-$('reset').onclick=async()=>{
- if(working||phase!=='idle')return;
- if(!await confirmAction('重置'+modeName(mode)+'进度？','将清空此模式的 '+state.records.length+' 条抽奖记录，所有人重新入池。'+(oldSample(state)?'重置后恢复默认编号。':'已保存的名单和谜面保留，')+'未保存的修改会放弃。\n此操作无法撤销。','确认重置'))return;
- busy(true);
+// 弹窗出现或关闭后，拦住原位置落到下层控件的第二击。键盘和其他位置可立即使用。
+let restartTap;
+document.addEventListener('click',e=>{
+ if(!e.detail)return;
+ const now=performance.now();
+ if(restartTap&&e.target!==restartTap.button&&now-restartTap.time<450&&
+    Math.hypot(e.clientX-restartTap.x,e.clientY-restartTap.y)<32){
+   e.preventDefault();e.stopImmediatePropagation();return;
+ }
+ restartTap=phase==='finished'&&[$('restartBtn'),$('yes'),$('no')].includes(e.target)
+   ?{button:e.target,time:now,x:e.clientX,y:e.clientY}:null;
+},true);
+async function resetProgress(fromEnd){
+ if(working||navigating||pendingWrite||$('confirmBox').open)return;
+ if(fromEnd){
+   if(phase!=='finished'||!state.ended||!completed(state)||$('closing').inert||$('panel').open)return;
+ }else if(phase!=='idle'||!$('panel').open)return;
+ // 用确认前的版本提交，避免旧窗口覆盖另一窗口刚开始的场次。
+ const current=state,key=mode;
+ const agreed=fromEnd
+   ?await confirmAction('确认重新抽奖？',
+     '将清除「'+modeName(key)+'」本场的 '+current.records.length+' 条记录，无法撤销。\n'+
+     '保留当前名单和谜面，所有人重新参与。\n'+
+     '「'+modeName(key==='live'?'demo':'live')+'」的进度不受影响。','确认重新抽奖')
+   :await confirmAction('重置'+modeName(mode)+'进度？','将清空此模式的 '+state.records.length+' 条抽奖记录，所有人重新入池。'+(oldSample(state)?'重置后恢复默认编号。':'已保存的名单和谜面保留，')+'未保存的修改会放弃。\n此操作无法撤销。','确认重置');
+ if(!agreed){
+   if(fromEnd)sync().catch(()=>toast(dbError));
+   return;
+ }
+ navigating=true;busy(true);$('restartBtn').disabled=true;
  try{
-   await persist({...state,people:freshPeople(state),records:[],round:null,ended:false});
-   $('panel').close();render(true);toast('已重置'+modeName(mode)+'进度');
- }catch(e){await recover(e)}
- finally{busy(false)}
-};
+   const next={...current,records:[],round:null,ended:false};
+   delete next.view;
+   // 从结束页重新开始时沿用本场名单，包括保留旧结果的历史场次。
+   if(fromEnd&&oldSample(current))next.customRoster=true;
+   if(!fromEnd)next.people=freshPeople(current);
+   await persist(next,key);
+   if(!fromEnd)$('panel').close();
+   render(true);toast('已重置'+modeName(key)+'进度');
+ }catch(e){
+   await recover(e);
+   if(fromEnd)toast(e.message==='stale'?'另一窗口已更新进度，本次未重置。':e.message||dbError);
+ }finally{
+   navigating=false;busy(false);$('restartBtn').disabled=false;
+ }
+}
+$('reset').onclick=()=>resetProgress(false);
+$('restartBtn').onclick=e=>{if(e.detail<=1)resetProgress(true)};
 $('mode').onclick=()=>panel('mode');
 $('settingsBtn').onclick=()=>panel('people');
 $('historyBtn').onclick=()=>panel('history');
