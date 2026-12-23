@@ -13,11 +13,12 @@ class ProfessionalServicesTests(unittest.TestCase):
         )[0]
 
         expected = """- **TPC Member**
+  - *2027:* ACM SenSys (AE)
   - *2026:* ACM MobiCom (AE), IEEE IWCMC, IEEE ISPA
   - *2025:* IEEE ISPA, IEEE SpaCCS
 
 - **Reviewer**
-  - *2027:* ACM KDD, ACM CHI
+  - *2027:* ACM KDD, ACM CHI, IEEE/CVF CVPR, IJCAI
   - *2026:* IEEE MASS, ACM KDD, ACM IMWUT
   - IEEE Transactions on Mobile Computing (TMC)
 
