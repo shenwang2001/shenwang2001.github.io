@@ -261,20 +261,16 @@ class HomepageAcceptanceTests(unittest.TestCase):
             r'<link rel="stylesheet" href="assets/css/main\.css\?v=[^"\s]+">',
         )
 
-    def test_invited_talks_section_renders_below_education(self):
+    def test_invited_talks_section_is_commented_out(self):
         h1s = [text for tag, text in self.parser.headings if tag == "h1"]
-        self.assertIn("Invited Talks", h1s)
-        self.assertEqual(h1s.index("Invited Talks"), h1s.index("Education") + 1)
+        self.assertNotIn("Invited Talks", h1s)
 
         visible_text = " ".join("".join(self.parser.text_nodes).split())
-        self.assertIn("Harbin Institute of Technology", visible_text)
-        self.assertIn("Dalian University of Technology", visible_text)
-        self.assertEqual(visible_text.count("2026.07"), 2)
-        self.assertEqual(
-            visible_text.count(
-                "Beyond Perception: Spatial Intelligence from Multimodal Propagation Signals"
-            ),
-            2,
+        self.assertNotIn("Dalian University of Technology", visible_text)
+        self.assertNotIn("2026.07", visible_text)
+        self.assertNotIn(
+            "Beyond Perception: Spatial Intelligence from Multimodal Propagation Signals",
+            visible_text,
         )
 
     def test_homepage_loads_the_original_visitor_map(self):
